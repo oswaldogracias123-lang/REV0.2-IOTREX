@@ -1,0 +1,30 @@
+{
+  "name": "IOTREX — Smart Agriculture & AI Crop Monitoring",
+  "short_name": "IOTREX",
+  "description": "IOTREX Smart Farming platform for Indian agriculture. Live ESP32-S3 telemetry, YOLO11 crop disease, endangered flora & pest detection, trilingual Neural Voice, and Kisan Khata.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#65b32e",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["agriculture", "productivity", "utilities"]
+}

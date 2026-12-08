@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="2400" height="1500" viewBox="0 0 2400 1500">
+  <defs>
+    <pattern id="cadGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#CBD5E1" />
+    </pattern>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      .font-sans { font-family: "Helvetica Neue", Helvetica, Arial, -apple-system, sans-serif; }
+      .font-mono { font-family: "SF Mono", Menlo, Consolas, "Courier New", monospace; }
+      .title { font-size: 36px; font-weight: 800; fill: #0F172A; letter-spacing: -0.5px; }
+      .subtitle { font-size: 20px; font-weight: 500; fill: #475569; }
+      .blk-title { font-size: 25px; font-weight: 800; fill: #FFFFFF; }
+      .blk-sub { font-size: 18px; font-weight: 600; fill: #CBD5E1; }
+      .pin-lbl { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .pin-lbl-sm { font-size: 18px; font-weight: 700; fill: #0F172A; }
+      .net-lbl { font-size: 18px; font-weight: 800; }
+      .note-title { font-size: 22px; font-weight: 800; fill: #0F172A; }
+      .note-body { font-size: 19px; font-weight: 600; fill: #334155; }
+      .rail-lbl { font-size: 21px; font-weight: 800; }
+      .tb-key { font-size: 15px; font-weight: 700; fill: #64748B; }
+      .tb-val { font-size: 19px; font-weight: 800; fill: #0F172A; }
+    </style>
+  </defs>
+
+  <!-- Crisp CAD Sheet Background -->
+  <rect x="0" y="0" width="2400" height="1500" fill="#FFFFFF"/>
+  <rect x="28" y="28" width="2344" height="1444" fill="url(#cadGrid)" stroke="#0F172A" stroke-width="3.5"/>
+  <rect x="36" y="36" width="2328" height="1428" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+
+  <!-- Top Header Banner -->
+  <rect x="36" y="36" width="2328" height="106" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="36" y="36" width="14" height="106" fill="#15803D"/>
+  <text x="72" y="84" class="font-sans title">WATER QUALITY, SOIL &amp; IRRIGATION WIRING SCHEMATIC</text>
+  <text x="72" y="120" class="font-sans subtitle">Dedicated Hydro-Agronomy Subsystem — ADS1115 16-Bit ADC (0x48), HC-SR04 Tank Interlock (5V-&gt;3.3V Divider) &amp; Pump Relay (GPIO 17)</text>
+
+  <!-- Top-Right Sheet Badge -->
+  <rect x="2050" y="54" width="290" height="70" rx="8" fill="#0F172A"/>
+  <text x="2195" y="86" text-anchor="middle" class="font-mono" font-size="22" font-weight="800" fill="#4ADE80">IOTREX SCHEMATIC</text>
+  <text x="2195" y="112" text-anchor="middle" class="font-mono" font-size="18" font-weight="700" fill="#E2E8F0">SHEET 2 / 5  |  REV 2.1</text>
+
+<g filter="url(#cardShadow)">
+<rect x="930" y="270" width="470" height="860" rx="10" fill="#EFF6FF" stroke="#0F172A" stroke-width="3"/>
+<path d="M 940 270 H 1390 A 10 10 0 0 1 1400 280 V 342 H 930 V 280 A 10 10 0 0 1 940 270 Z" fill="#0F172A"/>
+<text x="1165.0" y="304" text-anchor="middle" class="font-sans blk-title">ESP32-S3 CONTROLLER</text>
+<text x="1165.0" y="329" text-anchor="middle" class="font-mono blk-sub">Water &amp; Irrigation Interface</text>
+<circle cx="930" cy="415" r="6.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="2"/>
+<text x="948" y="422" class="font-mono pin-lbl">3.3V OUT</text>
+<circle cx="930" cy="560" r="6.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+<text x="948" y="567" class="font-mono pin-lbl">5V / VIN</text>
+<circle cx="930" cy="705" r="6.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="948" y="712" class="font-mono pin-lbl">GPIO 40 (SDA)</text>
+<circle cx="930" cy="850" r="6.5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2"/>
+<text x="948" y="857" class="font-mono pin-lbl">GPIO 41 (SCL)</text>
+<circle cx="930" cy="995" r="6.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+<text x="948" y="1002" class="font-mono pin-lbl">GND (COMMON)</text>
+<circle cx="1400" cy="415" r="6.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1382" y="422" text-anchor="end" class="font-mono pin-lbl">GPIO 5  (TRIG)</text>
+<circle cx="1400" cy="560" r="6.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1382" y="567" text-anchor="end" class="font-mono pin-lbl">GPIO 18 (ECHO)</text>
+<circle cx="1400" cy="705" r="6.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1382" y="712" text-anchor="end" class="font-mono pin-lbl">GPIO 17 (PUMP)</text>
+<circle cx="1400" cy="850" r="6.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1382" y="857" text-anchor="end" class="font-mono pin-lbl">GND</text>
+</g>
+<g>
+  <line x1="872" y1="415" x2="872" y2="393" stroke="#EA580C" stroke-width="3.8"/>
+  <line x1="854" y1="393" x2="890" y2="393" stroke="#EA580C" stroke-width="4.5"/>
+  <text x="872" y="383" text-anchor="middle" class="font-mono rail-lbl" fill="#EA580C">+3.3V</text>
+</g>
+<polyline points="930,415 872,415" fill="none" stroke="#EA580C" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <line x1="872" y1="560" x2="872" y2="538" stroke="#DC2626" stroke-width="3.8"/>
+  <line x1="854" y1="538" x2="890" y2="538" stroke="#DC2626" stroke-width="4.5"/>
+  <text x="872" y="528" text-anchor="middle" class="font-mono rail-lbl" fill="#DC2626">+5V</text>
+</g>
+<polyline points="930,560 872,560" fill="none" stroke="#DC2626" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="930,995 882,995" fill="none" stroke="#1E293B" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <line x1="882" y1="995" x2="882" y2="1013" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="862" y1="1013" x2="902" y2="1013" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="869" y1="1021" x2="895" y2="1021" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="876" y1="1029" x2="888" y2="1029" stroke="#1E293B" stroke-width="3.5"/>
+  <text x="882" y="1049" text-anchor="middle" class="font-mono" font-size="16" font-weight="800" fill="#1E293B">GND</text>
+</g>
+<polyline points="1400,850 1448,850" fill="none" stroke="#1E293B" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <line x1="1448" y1="850" x2="1448" y2="868" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="1428" y1="868" x2="1468" y2="868" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="1435" y1="876" x2="1461" y2="876" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="1442" y1="884" x2="1454" y2="884" stroke="#1E293B" stroke-width="3.5"/>
+  <text x="1448" y="904" text-anchor="middle" class="font-mono" font-size="16" font-weight="800" fill="#1E293B">GND</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="470" y="380" width="320" height="460" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+<path d="M 480 380 H 780 A 10 10 0 0 1 790 390 V 452 H 470 V 390 A 10 10 0 0 1 480 380 Z" fill="#1D4ED8"/>
+<text x="630.0" y="414" text-anchor="middle" class="font-sans blk-title">ADS1115 16-BIT ADC</text>
+<text x="630.0" y="439" text-anchor="middle" class="font-mono blk-sub">I2C Addr: 0x48 (ADDR-&gt;GND)</text>
+<circle cx="470" cy="500" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+<text x="488" y="507" class="font-mono pin-lbl">A0 (CH0)</text>
+<circle cx="470" cy="574" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+<text x="488" y="581" class="font-mono pin-lbl">A1 (CH1)</text>
+<circle cx="470" cy="648" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+<text x="488" y="655" class="font-mono pin-lbl">A2 (CH2)</text>
+<circle cx="470" cy="722" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+<text x="488" y="729" class="font-mono pin-lbl">A3 (CH3)</text>
+<circle cx="790" cy="500" r="6.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="2"/>
+<text x="772" y="507" text-anchor="end" class="font-mono pin-lbl">VDD (3.3V)</text>
+<circle cx="790" cy="574" r="6.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="772" y="581" text-anchor="end" class="font-mono pin-lbl">SDA</text>
+<circle cx="790" cy="648" r="6.5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2"/>
+<text x="772" y="655" text-anchor="end" class="font-mono pin-lbl">SCL</text>
+<circle cx="790" cy="722" r="6.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+<text x="772" y="729" text-anchor="end" class="font-mono pin-lbl">GND</text>
+<circle cx="790" cy="796" r="6.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+<text x="772" y="803" text-anchor="end" class="font-mono pin-lbl">ADDR-&gt;GND</text>
+</g>
+<g>
+  <line x1="832" y1="500" x2="832" y2="478" stroke="#EA580C" stroke-width="3.8"/>
+  <line x1="814" y1="478" x2="850" y2="478" stroke="#EA580C" stroke-width="4.5"/>
+  <text x="832" y="468" text-anchor="middle" class="font-mono rail-lbl" fill="#EA580C">3.3V</text>
+</g>
+<polyline points="790,500 832,500" fill="none" stroke="#EA580C" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="790,722 832,722 832,796 790,796" fill="none" stroke="#1E293B" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <line x1="832" y1="796" x2="832" y2="814" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="812" y1="814" x2="852" y2="814" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="819" y1="822" x2="845" y2="822" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="826" y1="830" x2="838" y2="830" stroke="#1E293B" stroke-width="3.5"/>
+  <text x="832" y="850" text-anchor="middle" class="font-mono" font-size="16" font-weight="800" fill="#1E293B">GND</text>
+</g>
+<polyline points="790,574 845,574 845,705 930,705" fill="none" stroke="#2563EB" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="790,648 875,648 875,850 930,850" fill="none" stroke="#7C3AED" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <rect x="788.0" y="609" width="144" height="32" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="860" y="631" text-anchor="middle" class="font-mono" font-size="17" font-weight="800" fill="#1E3A8A">I2C 100kHz</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="68" y="200" width="320" height="170" rx="10" fill="#ECFDF5" stroke="#0F172A" stroke-width="3"/>
+<path d="M 78 200 H 378 A 10 10 0 0 1 388 210 V 272 H 68 V 210 A 10 10 0 0 1 78 200 Z" fill="#047857"/>
+<text x="228.0" y="234" text-anchor="middle" class="font-sans blk-title">WATER pH SENSOR</text>
+<text x="228.0" y="259" text-anchor="middle" class="font-mono blk-sub">Range: 0-14 | 1.784V = pH 7.0</text>
+<circle cx="388" cy="292" r="6.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+<text x="370" y="299" text-anchor="end" class="font-mono pin-lbl">VCC (5V)</text>
+<circle cx="388" cy="324" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+<text x="370" y="331" text-anchor="end" class="font-mono pin-lbl">PO -&gt; A0</text>
+<circle cx="388" cy="356" r="6.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+<text x="370" y="363" text-anchor="end" class="font-mono pin-lbl">GND</text>
+</g>
+<polyline points="388,324 415,324 415,500 470,500" fill="none" stroke="#059669" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g filter="url(#cardShadow)">
+<rect x="68" y="420" width="320" height="170" rx="10" fill="#ECFDF5" stroke="#0F172A" stroke-width="3"/>
+<path d="M 78 420 H 378 A 10 10 0 0 1 388 430 V 492 H 68 V 430 A 10 10 0 0 1 78 420 Z" fill="#047857"/>
+<text x="228.0" y="454" text-anchor="middle" class="font-sans blk-title">TDS METER PROBE</text>
+<text x="228.0" y="479" text-anchor="middle" class="font-mono blk-sub">0-1000 ppm | 25C Ref</text>
+<circle cx="388" cy="512" r="6.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="2"/>
+<text x="370" y="519" text-anchor="end" class="font-mono pin-lbl">VCC (3.3V)</text>
+<circle cx="388" cy="544" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+<text x="370" y="551" text-anchor="end" class="font-mono pin-lbl">AOUT -&gt; A1</text>
+<circle cx="388" cy="576" r="6.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+<text x="370" y="583" text-anchor="end" class="font-mono pin-lbl">GND</text>
+</g>
+<polyline points="388,544 429,544 429,574 470,574" fill="none" stroke="#059669" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g filter="url(#cardShadow)">
+<rect x="68" y="640" width="320" height="170" rx="10" fill="#ECFDF5" stroke="#0F172A" stroke-width="3"/>
+<path d="M 78 640 H 378 A 10 10 0 0 1 388 650 V 712 H 68 V 650 A 10 10 0 0 1 78 640 Z" fill="#047857"/>
+<text x="228.0" y="674" text-anchor="middle" class="font-sans blk-title">TURBIDITY SENSOR</text>
+<text x="228.0" y="699" text-anchor="middle" class="font-mono blk-sub">Water Clarity Optical ADC</text>
+<circle cx="388" cy="732" r="6.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+<text x="370" y="739" text-anchor="end" class="font-mono pin-lbl">VCC (5V)</text>
+<circle cx="388" cy="764" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+<text x="370" y="771" text-anchor="end" class="font-mono pin-lbl">AOUT -&gt; A2</text>
+<circle cx="388" cy="796" r="6.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+<text x="370" y="803" text-anchor="end" class="font-mono pin-lbl">GND</text>
+</g>
+<polyline points="388,764 443,764 443,648 470,648" fill="none" stroke="#059669" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g filter="url(#cardShadow)">
+<rect x="68" y="860" width="320" height="170" rx="10" fill="#ECFDF5" stroke="#0F172A" stroke-width="3"/>
+<path d="M 78 860 H 378 A 10 10 0 0 1 388 870 V 932 H 68 V 870 A 10 10 0 0 1 78 860 Z" fill="#047857"/>
+<text x="228.0" y="894" text-anchor="middle" class="font-sans blk-title">CAP. SOIL MOISTURE</text>
+<text x="228.0" y="919" text-anchor="middle" class="font-mono blk-sub">Root-Zone % | Dry &lt; 500</text>
+<circle cx="388" cy="952" r="6.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="2"/>
+<text x="370" y="959" text-anchor="end" class="font-mono pin-lbl">VCC (3.3V)</text>
+<circle cx="388" cy="984" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+<text x="370" y="991" text-anchor="end" class="font-mono pin-lbl">AOUT -&gt; A3</text>
+<circle cx="388" cy="1016" r="6.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+<text x="370" y="1023" text-anchor="end" class="font-mono pin-lbl">GND</text>
+</g>
+<polyline points="388,984 457,984 457,722 470,722" fill="none" stroke="#059669" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g filter="url(#cardShadow)">
+<rect x="1840" y="210" width="460" height="290" rx="10" fill="#F0F9FF" stroke="#0F172A" stroke-width="3"/>
+<path d="M 1850 210 H 2290 A 10 10 0 0 1 2300 220 V 282 H 1840 V 220 A 10 10 0 0 1 1850 210 Z" fill="#0369A1"/>
+<text x="2070.0" y="244" text-anchor="middle" class="font-sans blk-title">HC-SR04 ULTRASONIC</text>
+<text x="2070.0" y="269" text-anchor="middle" class="font-mono blk-sub">Tank Safety Interlock (&gt;=5% Min)</text>
+<circle cx="1840" cy="325" r="6.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1858" y="332" class="font-mono pin-lbl">VCC (+5V)</text>
+<circle cx="1840" cy="375" r="6.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1858" y="382" class="font-mono pin-lbl">TRIG (10us)</text>
+<circle cx="1840" cy="425" r="6.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1858" y="432" class="font-mono pin-lbl">ECHO (5V OUT)</text>
+<circle cx="1840" cy="475" r="6.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1858" y="482" class="font-mono pin-lbl">GND</text>
+</g>
+<g>
+  <line x1="1792" y1="325" x2="1792" y2="303" stroke="#DC2626" stroke-width="3.8"/>
+  <line x1="1774" y1="303" x2="1810" y2="303" stroke="#DC2626" stroke-width="4.5"/>
+  <text x="1792" y="293" text-anchor="middle" class="font-mono rail-lbl" fill="#DC2626">+5V</text>
+</g>
+<polyline points="1840,325 1792,325" fill="none" stroke="#DC2626" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1840,475 1792,475" fill="none" stroke="#1E293B" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <line x1="1792" y1="475" x2="1792" y2="493" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="1772" y1="493" x2="1812" y2="493" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="1779" y1="501" x2="1805" y2="501" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="1786" y1="509" x2="1798" y2="509" stroke="#1E293B" stroke-width="3.5"/>
+  <text x="1792" y="529" text-anchor="middle" class="font-mono" font-size="16" font-weight="800" fill="#1E293B">GND</text>
+</g>
+<polyline points="1400,415 1510,415 1510,375 1840,375" fill="none" stroke="#0284C7" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1465" y="472" width="295" height="260" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="10,6"/>
+<text x="1612" y="504" text-anchor="middle" class="font-sans" font-size="18" font-weight="800" fill="#991B1B">5V -&gt; 3.33V LEVEL SHIFTER</text>
+<polyline points="1840,425 1740,425 1740,560 1702,560" fill="none" stroke="#0284C7" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <polyline points="1618,560 1632,560 1638,548 1648,572 1658,548 1668,572 1678,548 1684,560 1702,560" fill="none" stroke="#B91C1C" stroke-width="3.5" stroke-linejoin="round"/>
+  <text x="1660" y="540" text-anchor="middle" class="font-mono" font-size="18" font-weight="800" fill="#B91C1C">R1 = 1.0 kOhm</text>
+</g>
+<polyline points="1618,560 1400,560" fill="none" stroke="#0284C7" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1555" cy="560" r="6.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.5"/>
+<polyline points="1555,560 1555,584" fill="none" stroke="#1E293B" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <polyline points="1555,584 1555,598 1543,604 1567,614 1543,624 1567,634 1543,644 1555,650 1555,668" fill="none" stroke="#B91C1C" stroke-width="3.5" stroke-linejoin="round"/>
+  <text x="1577" y="632" text-anchor="start" class="font-mono" font-size="18" font-weight="800" fill="#B91C1C">R2 = 2.0 kOhm</text>
+</g>
+<g>
+  <line x1="1555" y1="668" x2="1555" y2="686" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="1535" y1="686" x2="1575" y2="686" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="1542" y1="694" x2="1568" y2="694" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="1549" y1="702" x2="1561" y2="702" stroke="#1E293B" stroke-width="3.5"/>
+  <text x="1555" y="722" text-anchor="middle" class="font-mono" font-size="16" font-weight="800" fill="#1E293B">GND</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1560" y="740" width="360" height="300" rx="10" fill="#FEF2F2" stroke="#0F172A" stroke-width="3"/>
+<path d="M 1570 740 H 1910 A 10 10 0 0 1 1920 750 V 812 H 1560 V 750 A 10 10 0 0 1 1570 740 Z" fill="#991B1B"/>
+<text x="1740.0" y="774" text-anchor="middle" class="font-sans blk-title">5V RELAY MODULE (CH1)</text>
+<text x="1740.0" y="799" text-anchor="middle" class="font-mono blk-sub">Opto-Isolated | Active-LOW</text>
+<circle cx="1560" cy="864" r="6.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1578" y="871" class="font-mono pin-lbl">VCC (+5V)</text>
+<circle cx="1560" cy="926" r="6.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1578" y="933" class="font-mono pin-lbl">IN1 (LOW=ON)</text>
+<circle cx="1560" cy="988" r="6.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1578" y="995" class="font-mono pin-lbl">GND</text>
+<circle cx="1920" cy="864" r="6.5" fill="#B45309" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1902" y="871" text-anchor="end" class="font-mono pin-lbl">COM</text>
+<circle cx="1920" cy="926" r="6.5" fill="#B45309" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1902" y="933" text-anchor="end" class="font-mono pin-lbl">NO (OPEN)</text>
+<circle cx="1920" cy="988" r="6.5" fill="#94A3B8" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1902" y="995" text-anchor="end" class="font-mono pin-lbl">NC (UNUSED)</text>
+</g>
+<polyline points="1400,705 1475,705 1475,926 1560,926" fill="none" stroke="#B91C1C" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <line x1="1514" y1="864" x2="1514" y2="842" stroke="#DC2626" stroke-width="3.8"/>
+  <line x1="1496" y1="842" x2="1532" y2="842" stroke="#DC2626" stroke-width="4.5"/>
+  <text x="1514" y="832" text-anchor="middle" class="font-mono rail-lbl" fill="#DC2626">+5V</text>
+</g>
+<polyline points="1560,864 1514,864" fill="none" stroke="#DC2626" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1560,988 1514,988" fill="none" stroke="#1E293B" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <line x1="1514" y1="988" x2="1514" y2="1006" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="1494" y1="1006" x2="1534" y2="1006" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="1501" y1="1014" x2="1527" y2="1014" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="1508" y1="1022" x2="1520" y2="1022" stroke="#1E293B" stroke-width="3.5"/>
+  <text x="1514" y="1042" text-anchor="middle" class="font-mono" font-size="16" font-weight="800" fill="#1E293B">GND</text>
+</g>
+<g>
+  <circle cx="2145" cy="815" r="38" fill="#FFFBEB" stroke="#B45309" stroke-width="4"/>
+  <text x="2145" y="826" text-anchor="middle" class="font-sans" font-size="32" font-weight="900" fill="#B45309">M</text>
+  <text x="2145" y="879" text-anchor="middle" class="font-sans" font-size="21" font-weight="800" fill="#0F172A">IRRIGATION PUMP</text>
+  <text x="2145" y="903" text-anchor="middle" class="font-mono" font-size="17" font-weight="700" fill="#475569">12V DC Submersible</text>
+</g>
+<g>
+  <rect x="2053" y="990" width="184" height="60" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="3.2"/>
+  <text x="2071" y="1029" text-anchor="middle" class="font-mono" font-size="26" font-weight="900" fill="#DC2626">+</text>
+  <text x="2219" y="1029" text-anchor="middle" class="font-mono" font-size="26" font-weight="900" fill="#1E293B">-</text>
+  <text x="2145" y="1027" text-anchor="middle" class="font-mono" font-size="18" font-weight="800" fill="#92400E">12V PSU</text>
+</g>
+<polyline points="1920,926 2025,926 2025,815 2107,815" fill="none" stroke="#B45309" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2183,815 2285,815 2285,1020 2237,1020" fill="none" stroke="#B45309" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1920,864 1990,864 1990,1020 2053,1020" fill="none" stroke="#B45309" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(360, 1170)">
+      <rect x="0" y="0" width="1140" height="106" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/>
+      <text x="24" y="38" class="font-sans note-title" fill="#14532D">AUTO IRRIGATION &amp; SAFETY INTERLOCK LOGIC (esp32.ino)</text>
+      <text x="24" y="70" class="font-mono note-body">1. Dry Soil (ADS1115 A3 &lt; 500) + Tank Level &gt;= 5% (HC-SR04) -&gt; GPIO 17 = LOW (PUMP ON)</text>
+      <text x="24" y="96" class="font-mono note-body">2. Tank Empty (&lt; 5%) or Boot Reset -&gt; GPIO 17 = HIGH (PUMP OFF / DRY-RUN PROTECTED)</text>
+    </g>
+<g transform="translate(60,1378)">
+<rect x="0" y="-22" width="1484" height="86" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+<text x="20" y="10" class="font-sans" font-size="16" font-weight="800" fill="#475569">WIRE COLOR LEGEND</text>
+<line x1="20" y1="40" x2="50" y2="40" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/>
+<text x="58" y="46" class="font-sans" font-size="18" font-weight="700" fill="#0F172A">+5V</text>
+<line x1="111.4" y1="40" x2="141.4" y2="40" stroke="#EA580C" stroke-width="6" stroke-linecap="round"/>
+<text x="149.4" y="46" class="font-sans" font-size="18" font-weight="700" fill="#0F172A">+3.3V</text>
+<line x1="222.4" y1="40" x2="252.4" y2="40" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+<text x="260.4" y="46" class="font-sans" font-size="18" font-weight="700" fill="#0F172A">GND</text>
+<line x1="313.8" y1="40" x2="343.8" y2="40" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>
+<text x="351.8" y="46" class="font-sans" font-size="18" font-weight="700" fill="#0F172A">I2C SDA</text>
+<line x1="444.40000000000003" y1="40" x2="474.40000000000003" y2="40" stroke="#7C3AED" stroke-width="6" stroke-linecap="round"/>
+<text x="482.40000000000003" y="46" class="font-sans" font-size="18" font-weight="700" fill="#0F172A">I2C SCL</text>
+<line x1="575.0" y1="40" x2="605.0" y2="40" stroke="#059669" stroke-width="6" stroke-linecap="round"/>
+<text x="613.0" y="46" class="font-sans" font-size="18" font-weight="700" fill="#0F172A">Analog Out</text>
+<line x1="735.0" y1="40" x2="765.0" y2="40" stroke="#0284C7" stroke-width="6" stroke-linecap="round"/>
+<text x="773.0" y="46" class="font-sans" font-size="18" font-weight="700" fill="#0F172A">Ultrasonic</text>
+<line x1="895.0" y1="40" x2="925.0" y2="40" stroke="#B91C1C" stroke-width="6" stroke-linecap="round"/>
+<text x="933.0" y="46" class="font-sans" font-size="18" font-weight="700" fill="#0F172A">Relay Ctrl</text>
+<line x1="1055.0" y1="40" x2="1085.0" y2="40" stroke="#B45309" stroke-width="6" stroke-linecap="round"/>
+<text x="1093.0" y="46" class="font-sans" font-size="18" font-weight="700" fill="#0F172A">12V Load</text>
+</g>
+
+  <!-- Engineering Title Block -->
+  <g transform="translate(1570,1354)">
+    <rect x="0" y="0" width="794" height="110" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+    <line x1="0" y1="54" x2="794" y2="54" stroke="#0F172A" stroke-width="1.8"/>
+    <line x1="516" y1="0" x2="516" y2="110" stroke="#0F172A" stroke-width="1.8"/>
+    <line x1="660" y1="54" x2="660" y2="110" stroke="#0F172A" stroke-width="1.8"/>
+    <text x="16" y="21" class="font-sans tb-key">DRAWING TITLE</text>
+    <text x="16" y="45" class="font-sans" font-size="18" font-weight="800" fill="#0F172A">WATER QUALITY, SOIL &amp; IRRIGATION</text>
+    <text x="532" y="21" class="font-sans tb-key">MCU / FIRMWARE</text>
+    <text x="532" y="45" class="font-mono" font-size="18" font-weight="800" fill="#0F172A">ESP32-S3 (esp32.ino)</text>
+    <text x="16" y="75" class="font-sans tb-key">ELECTRICAL STANDARD</text>
+    <text x="16" y="99" class="font-sans" font-size="18" font-weight="800" fill="#0F172A">ADS1115 0x48 | HC-SR04 Safe Divider</text>
+    <text x="532" y="75" class="font-sans tb-key">PROJECT</text>
+    <text x="532" y="99" class="font-sans" font-size="18" font-weight="800" fill="#0F172A">IOTREX</text>
+    <text x="676" y="75" class="font-sans tb-key">SHEET</text>
+    <text x="676" y="99" class="font-mono" font-size="18" font-weight="800" fill="#0F172A">2 / 5</text>
+  </g>
+
+</svg>

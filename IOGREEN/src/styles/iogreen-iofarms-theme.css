@@ -1,0 +1,203 @@
+/* ============================================================================
+   IOGREEN + IOTREX Unified Botanical Editorial Theme (Matched to IOFARMS)
+   Cool Alabaster (#F4F5F2), Pure White Rounded-3xl Hairline Bento (#EAEBE6),
+   Deep Botanical Forest Green (#14532D), Pill Buttons & Frosted Glass Nav
+   ============================================================================ */
+
+body {
+  background-color: #F4F5F2;
+  color: #141715;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Unified Pill Sub-Nav across all IOGREEN dashboards */
+.iogreen-pill-subnav {
+  background: rgba(244, 245, 242, 0.9) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #EAEBE6 !important;
+  padding: 10px 16px !important;
+}
+
+.iogreen-pill-track {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px !important;
+  max-width: 1280px !important;
+  margin: 0 auto !important;
+}
+
+.iogreen-pill-track a {
+  border-radius: 9999px !important;
+  padding: 8px 15px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #4b5563 !important;
+  background: #ffffff !important;
+  border: 1px solid #EAEBE6 !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 1px 4px rgba(20, 30, 22, 0.04) !important;
+}
+
+.iogreen-pill-track a:hover {
+  transform: translateY(-1px) !important;
+  border-color: rgba(20, 83, 45, 0.35) !important;
+  color: #14532D !important;
+}
+
+.iogreen-pill-track a.active {
+  background: #14532D !important;
+  color: #ffffff !important;
+  border-color: #14532D !important;
+  box-shadow: 0 6px 16px -6px rgba(20, 83, 45, 0.45) !important;
+}
+
+.iogreen-switch-pill {
+  background: #eff1ec !important;
+  color: #14532D !important;
+}
+
+.iogreen-iofarms-pill {
+  background: linear-gradient(135deg, #16a34a 0%, #14532D 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+/* Transform all IOGREEN Dashboard Pages (Air, Water, Plant, Pest, Simple, Kisan Hub) to match IOFARMS */
+.air-pollution-page .dashboard,
+.water-quality-page .dashboard,
+.plant-health-page .dashboard,
+.pest-detection-page .dashboard,
+.kisan-hub-page,
+.kisan-simple-page {
+  background-color: #F4F5F2 !important;
+  padding: 20px !important;
+}
+
+.air-pollution-page .overview,
+.water-quality-page .overview,
+.plant-health-page .overview,
+.pest-detection-page .overview,
+.air-pollution-page .card,
+.water-quality-page .card,
+.plant-health-page .card,
+.pest-detection-page .card,
+.air-pollution-page .metric-card,
+.water-quality-page .metric-card,
+.plant-health-page .metric-card,
+.pest-detection-page .metric-card,
+.air-pollution-page .chart-box,
+.water-quality-page .chart-box,
+.plant-health-page .chart-box,
+.pest-detection-page .chart-box,
+.air-pollution-page .sensor-box,
+.water-quality-page .sensor-box,
+.plant-health-page .sensor-box,
+.pest-detection-page .sensor-box,
+.air-pollution-page .graph-card,
+.water-quality-page .graph-card,
+.plant-health-page .graph-card,
+.pest-detection-page .graph-card,
+.air-pollution-page .control-card,
+.water-quality-page .control-card,
+.kisan-hub-page .kh-card,
+.kisan-simple-page .ks-card {
+  background: #ffffff !important;
+  border: 1px solid #EAEBE6 !important;
+  border-radius: 24px !important;
+  box-shadow: 0 2px 16px -6px rgba(20, 30, 22, 0.06) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+}
+
+.air-pollution-page .metric-card:hover,
+.water-quality-page .metric-card:hover,
+.plant-health-page .metric-card:hover,
+.pest-detection-page .metric-card:hover,
+.kisan-hub-page .kh-card:hover,
+.kisan-simple-page .ks-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(20, 83, 45, 0.25) !important;
+  box-shadow: 0 14px 32px -14px rgba(20, 83, 45, 0.16) !important;
+}
+
+/* Dashboard Section Headers */
+.air-pollution-page .head,
+.water-quality-page .head,
+.plant-health-page .head,
+.pest-detection-page .head {
+  border-bottom: 1px solid #EAEBE6 !important;
+  padding-bottom: 14px !important;
+}
+
+.air-pollution-page .head h1,
+.water-quality-page .head h1,
+.plant-health-page .head h1,
+.pest-detection-page .head h1 {
+  color: #14532D !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+
+/* Pill Buttons across IOGREEN Dashboards & IOTREX Pages */
+.air-pollution-page button:not(.lang-pill-opt),
+.water-quality-page button:not(.lang-pill-opt),
+.plant-health-page button:not(.lang-pill-opt),
+.pest-detection-page button:not(.lang-pill-opt),
+.kisan-hub-page button:not(.lang-pill-opt),
+.kisan-simple-page button:not(.lang-pill-opt) {
+  border-radius: 9999px !important;
+}
+
+/* Home Page Photo & Bento Polish */
+.home-page-container {
+  background: #F4F5F2 !important;
+}
+
+.home-page-container .cta-btn,
+.home-page-container .banner-btn {
+  border-radius: 9999px !important;
+  padding: 12px 26px !important;
+  font-weight: 700 !important;
+  transition: all 0.25s ease !important;
+}
+
+.home-page-container .cta-primary,
+.home-page-container .banner-btn-solid {
+  background: linear-gradient(135deg, #16a34a 0%, #14532D 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 10px 24px -8px rgba(20, 83, 45, 0.5) !important;
+}
+
+.home-page-container .cta-primary:hover,
+.home-page-container .banner-btn-solid:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 30px -8px rgba(20, 83, 45, 0.65) !important;
+}
+
+.home-page-container .cta-secondary {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #14532D !important;
+  border: 1px solid #EAEBE6 !important;
+  backdrop-filter: blur(10px);
+}
+
+.home-page-container .cta-secondary:hover {
+  background: #ffffff !important;
+  transform: translateY(-2px) !important;
+}
+
+.home-page-container .arch-node-card,
+.home-page-container .perk-card,
+.home-page-container .feature-image-col img,
+.home-page-container .farmer-tools-visual img {
+  border-radius: 24px !important;
+  border: 1px solid #EAEBE6 !important;
+  box-shadow: 0 4px 20px -8px rgba(20, 30, 22, 0.08) !important;
+}

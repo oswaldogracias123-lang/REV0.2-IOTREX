@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="2400" height="1500" viewBox="0 0 2400 1500">
+  <defs>
+    <pattern id="cadGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#CBD5E1" />
+    </pattern>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      .font-sans { font-family: "Helvetica Neue", Helvetica, Arial, -apple-system, sans-serif; }
+      .font-mono { font-family: "SF Mono", Menlo, Consolas, "Courier New", monospace; }
+      .title { font-size: 36px; font-weight: 800; fill: #0F172A; letter-spacing: -0.5px; }
+      .subtitle { font-size: 20px; font-weight: 500; fill: #475569; }
+      .blk-title { font-size: 25px; font-weight: 800; fill: #FFFFFF; }
+      .blk-sub { font-size: 18px; font-weight: 600; fill: #CBD5E1; }
+      .pin-lbl { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .pin-lbl-sm { font-size: 18px; font-weight: 700; fill: #0F172A; }
+      .net-lbl { font-size: 18px; font-weight: 800; }
+      .note-title { font-size: 22px; font-weight: 800; fill: #0F172A; }
+      .note-body { font-size: 19px; font-weight: 600; fill: #334155; }
+      .rail-lbl { font-size: 21px; font-weight: 800; }
+      .tb-key { font-size: 15px; font-weight: 700; fill: #64748B; }
+      .tb-val { font-size: 19px; font-weight: 800; fill: #0F172A; }
+    </style>
+  </defs>
+
+  <!-- Crisp CAD Sheet Background -->
+  <rect x="0" y="0" width="2400" height="1500" fill="#FFFFFF"/>
+  <rect x="28" y="28" width="2344" height="1444" fill="url(#cadGrid)" stroke="#0F172A" stroke-width="3.5"/>
+  <rect x="36" y="36" width="2328" height="1428" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+
+  <!-- Top Header Banner -->
+  <rect x="36" y="36" width="2328" height="106" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="36" y="36" width="14" height="106" fill="#15803D"/>
+  <text x="72" y="84" class="font-sans title">POWER DISTRIBUTION, 5V/3.3V RAILS &amp; ELECTRICAL SAFETY SCHEMATIC</text>
+  <text x="72" y="120" class="font-sans subtitle">Complete Power Tree, Star Grounding, HC-SR04 5V-&gt;3.33V Divider, I2C/DHT22 Pull-Ups &amp; Active-LOW Boot-Safe Relay Isolation</text>
+
+  <!-- Top-Right Sheet Badge -->
+  <rect x="2050" y="54" width="290" height="70" rx="8" fill="#0F172A"/>
+  <text x="2195" y="86" text-anchor="middle" class="font-mono" font-size="22" font-weight="800" fill="#4ADE80">IOTREX SCHEMATIC</text>
+  <text x="2195" y="112" text-anchor="middle" class="font-mono" font-size="18" font-weight="700" fill="#E2E8F0">SHEET 4 / 5  |  REV 2.1</text>
+
+<rect x="64" y="176" width="1140" height="1100" rx="12" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.5"/>
+<rect x="64" y="176" width="1140" height="58" rx="10" fill="#0F172A"/>
+<text x="94" y="214" class="font-sans blk-title">1. SYSTEM POWER DISTRIBUTION ARCHITECTURE</text>
+<g filter="url(#cardShadow)">
+<rect x="104" y="280" width="320" height="190" rx="10" fill="#FEF2F2" stroke="#0F172A" stroke-width="3"/>
+<path d="M 114 280 H 414 A 10 10 0 0 1 424 290 V 352 H 104 V 290 A 10 10 0 0 1 114 280 Z" fill="#DC2626"/>
+<text x="264.0" y="314" text-anchor="middle" class="font-sans blk-title">5V / 2A MAIN SUPPLY</text>
+<text x="264.0" y="339" text-anchor="middle" class="font-mono blk-sub">USB-C / Regulated 5V Buck</text>
+<circle cx="424" cy="392" r="6.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+<text x="406" y="399" text-anchor="end" class="font-mono pin-lbl">+5V BUS</text>
+<circle cx="424" cy="444" r="6.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+<text x="406" y="451" text-anchor="end" class="font-mono pin-lbl">GND</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="104" y="560" width="320" height="190" rx="10" fill="#FFF7ED" stroke="#0F172A" stroke-width="3"/>
+<path d="M 114 560 H 414 A 10 10 0 0 1 424 570 V 632 H 104 V 570 A 10 10 0 0 1 114 560 Z" fill="#EA580C"/>
+<text x="264.0" y="594" text-anchor="middle" class="font-sans blk-title">3.3V REGULATOR (LDO)</text>
+<text x="264.0" y="619" text-anchor="middle" class="font-mono blk-sub">ESP32-S3 On-Board 3.3V Out</text>
+<circle cx="424" cy="672" r="6.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="2"/>
+<text x="406" y="679" text-anchor="end" class="font-mono pin-lbl">+3.3V BUS</text>
+<circle cx="424" cy="724" r="6.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+<text x="406" y="731" text-anchor="end" class="font-mono pin-lbl">GND</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="104" y="890" width="320" height="220" rx="10" fill="#FFFBEB" stroke="#0F172A" stroke-width="3"/>
+<path d="M 114 890 H 414 A 10 10 0 0 1 424 900 V 962 H 104 V 900 A 10 10 0 0 1 114 890 Z" fill="#B45309"/>
+<text x="264.0" y="924" text-anchor="middle" class="font-sans blk-title">ISOLATED LOAD PSU</text>
+<text x="264.0" y="949" text-anchor="middle" class="font-mono blk-sub">12V DC Pump / AC Grow Light</text>
+<circle cx="424" cy="1008" r="6.5" fill="#B45309" stroke="#FFFFFF" stroke-width="2"/>
+<text x="406" y="1015" text-anchor="end" class="font-mono pin-lbl">+12V / LIVE</text>
+<circle cx="424" cy="1068" r="6.5" fill="#78350F" stroke="#FFFFFF" stroke-width="2"/>
+<text x="406" y="1075" text-anchor="end" class="font-mono pin-lbl">LOAD RTN</text>
+</g>
+<polyline points="424,392 520,392 520,578" fill="none" stroke="#DC2626" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="520,308 520,578" fill="none" stroke="#DC2626" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="640" y="268" width="525" height="74" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
+<text x="662" y="300" class="font-sans" font-size="22" font-weight="800" fill="#0F172A">ESP32-S3 (5V/VIN)</text>
+<text x="662" y="326" class="font-mono" font-size="18" font-weight="600" fill="#475569">Main MCU + Wi-Fi/USB</text>
+<polyline points="520,305 640,305" fill="none" stroke="#DC2626" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="520" cy="305" r="6.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="640" y="358" width="525" height="74" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
+<text x="662" y="390" class="font-sans" font-size="22" font-weight="800" fill="#0F172A">HC-SR04 ULTRASONIC</text>
+<text x="662" y="416" class="font-mono" font-size="18" font-weight="600" fill="#475569">5V Transducer Supply</text>
+<polyline points="520,395 640,395" fill="none" stroke="#DC2626" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="520" cy="395" r="6.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="640" y="448" width="525" height="74" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
+<text x="662" y="480" class="font-sans" font-size="22" font-weight="800" fill="#0F172A">MQ-2 GAS HEATER</text>
+<text x="662" y="506" class="font-mono" font-size="18" font-weight="600" fill="#475569">5V SnO2 Heating Coil</text>
+<polyline points="520,485 640,485" fill="none" stroke="#DC2626" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="520" cy="485" r="6.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="640" y="538" width="525" height="74" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
+<text x="662" y="570" class="font-sans" font-size="22" font-weight="800" fill="#0F172A">2-CH RELAY COILS</text>
+<text x="662" y="596" class="font-mono" font-size="18" font-weight="600" fill="#475569">5V Optocoupler + Coils</text>
+<polyline points="520,575 640,575" fill="none" stroke="#DC2626" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="520" cy="575" r="6.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5"/>
+<polyline points="424,672 565,672 565,867" fill="none" stroke="#EA580C" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="640" y="650" width="525" height="74" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="2.5"/>
+<text x="662" y="682" class="font-sans" font-size="22" font-weight="800" fill="#0F172A">ADS1115 + BH1750</text>
+<text x="662" y="708" class="font-mono" font-size="18" font-weight="600" fill="#475569">I2C Logic &amp; 4.7k Pull-Ups</text>
+<polyline points="565,687 640,687" fill="none" stroke="#EA580C" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="565" cy="687" r="6.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="640" y="740" width="525" height="74" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="2.5"/>
+<text x="662" y="772" class="font-sans" font-size="22" font-weight="800" fill="#0F172A">DHT22 + RAIN SENSOR</text>
+<text x="662" y="798" class="font-mono" font-size="18" font-weight="600" fill="#475569">3.3V Digital Logic &amp; Pull-Up</text>
+<polyline points="565,777 640,777" fill="none" stroke="#EA580C" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="565" cy="777" r="6.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="640" y="830" width="525" height="74" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="2.5"/>
+<text x="662" y="862" class="font-sans" font-size="22" font-weight="800" fill="#0F172A">TDS + SOIL MOISTURE</text>
+<text x="662" y="888" class="font-mono" font-size="18" font-weight="600" fill="#475569">3.3V Clean Analog Supply</text>
+<polyline points="565,867 640,867" fill="none" stroke="#EA580C" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="565" cy="867" r="6.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+<rect x="640" y="955" width="525" height="74" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2.5"/>
+<text x="662" y="987" class="font-sans" font-size="22" font-weight="800" fill="#0F172A">IRRIGATION WATER PUMP</text>
+<text x="662" y="1013" class="font-mono" font-size="18" font-weight="600" fill="#92400E">Switched via Relay CH1 (COM -&gt; NO)</text>
+<rect x="640" y="1045" width="525" height="74" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2.5"/>
+<text x="662" y="1077" class="font-sans" font-size="22" font-weight="800" fill="#0F172A">CANOPY GROW LIGHT</text>
+<text x="662" y="1103" class="font-mono" font-size="18" font-weight="600" fill="#92400E">Switched via Relay CH2 (COM -&gt; NO)</text>
+<polyline points="424,1008 590,1008 590,992 640,992" fill="none" stroke="#B45309" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="590,992 590,1082 640,1082" fill="none" stroke="#B45309" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="590" cy="992" r="6.5" fill="#B45309" stroke="#FFFFFF" stroke-width="1.5"/>
+<polyline points="424,444 475,444 475,1185" fill="none" stroke="#1E293B" stroke-width="5.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="424,724 475,724" fill="none" stroke="#1E293B" stroke-width="5.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="475" cy="724" r="6.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.5"/>
+<g>
+  <line x1="475" y1="1185" x2="475" y2="1203" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="455" y1="1203" x2="495" y2="1203" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="462" y1="1211" x2="488" y2="1211" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="469" y1="1219" x2="481" y2="1219" stroke="#1E293B" stroke-width="3.5"/>
+  <text x="475" y="1239" text-anchor="middle" class="font-mono" font-size="16" font-weight="800" fill="#1E293B">COMMON STAR GND (LOGIC)</text>
+</g>
+<text x="640" y="1182" class="font-sans" font-size="19" font-weight="800" fill="#991B1B">GALVANIC ISOLATION RULE:</text>
+<text x="640" y="1210" class="font-sans" font-size="18" font-weight="700" fill="#7F1D1D">Never tie AC / 12V Load PSU directly to ESP32 3.3V Logic!</text>
+<rect x="1244" y="176" width="1092" height="346" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="3"/>
+<rect x="1244" y="176" width="1092" height="54" rx="10" fill="#991B1B"/>
+<text x="1274" y="212" class="font-sans blk-title">2. CRITICAL: HC-SR04 ECHO 5V -&gt; 3.33V VOLTAGE DIVIDER</text>
+<g>
+  <rect x="1266.0" y="276" width="228" height="32" rx="6" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+  <text x="1380" y="298" text-anchor="middle" class="font-mono" font-size="17" font-weight="800" fill="#DC2626">HC-SR04 ECHO (5V)</text>
+</g>
+<polyline points="1485,292 1568,292" fill="none" stroke="#DC2626" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <polyline points="1568,292 1582,292 1588,280 1598,304 1608,280 1618,304 1628,280 1634,292 1652,292" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+  <text x="1610" y="272" text-anchor="middle" class="font-mono" font-size="18" font-weight="800" fill="#0F172A">R1 = 1.0 kOhm</text>
+</g>
+<polyline points="1652,292 1955,292" fill="none" stroke="#0284C7" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <rect x="1947.0" y="276" width="276" height="32" rx="6" fill="#EFF6FF" stroke="#0284C7" stroke-width="2"/>
+  <text x="2085" y="298" text-anchor="middle" class="font-mono" font-size="17" font-weight="800" fill="#0369A1">ESP32 GPIO 18 (3.33V)</text>
+</g>
+<circle cx="1760" cy="292" r="6.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.5"/>
+<polyline points="1760,292 1760,314" fill="none" stroke="#1E293B" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <polyline points="1760,314 1760,328 1748,334 1772,344 1748,354 1772,364 1748,374 1760,380 1760,398" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+  <text x="1782" y="362" text-anchor="start" class="font-mono" font-size="18" font-weight="800" fill="#0F172A">R2 = 2.0 kOhm</text>
+</g>
+<g>
+  <line x1="1760" y1="398" x2="1760" y2="416" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="1740" y1="416" x2="1780" y2="416" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="1747" y1="424" x2="1773" y2="424" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="1754" y1="432" x2="1766" y2="432" stroke="#1E293B" stroke-width="3.5"/>
+  <text x="1760" y="452" text-anchor="middle" class="font-mono" font-size="16" font-weight="800" fill="#1E293B">GND</text>
+</g>
+<text x="1280" y="498" class="font-mono" font-size="20" font-weight="800" fill="#7F1D1D">V_OUT = 5V x [ 2.0k / (1.0k + 2.0k) ] = 3.33V  (Protects 3.3V-max ESP32-S3 GPIO 18)</text>
+<rect x="1244" y="554" width="1092" height="330" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/>
+<rect x="1244" y="554" width="1092" height="54" rx="10" fill="#1D4ED8"/>
+<text x="1274" y="590" class="font-sans blk-title">3. I2C BUS (0x48 / 0x23) &amp; DHT22 PULL-UP NETWORK</text>
+<polyline points="1330,650 2250,650" fill="none" stroke="#EA580C" stroke-width="5.0" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1335" y="638" class="font-mono rail-lbl" fill="#EA580C">+3.3V REGULATED PULL-UP RAIL</text>
+<circle cx="1470" cy="650" r="6.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+<polyline points="1470,650 1470,675" fill="none" stroke="#EA580C" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <polyline points="1470,675 1470,689 1458,695 1482,705 1458,715 1482,725 1458,735 1470,741 1470,759" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+  <text x="1492" y="723" text-anchor="start" class="font-mono" font-size="18" font-weight="800" fill="#0F172A">4.7 kOhm</text>
+</g>
+<polyline points="1470,759 1470,800" fill="none" stroke="#2563EB" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1470" cy="800" r="6.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<polyline points="1380,800 1560,800" fill="none" stroke="#2563EB" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <rect x="1380.0" y="829" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="1470" y="851" text-anchor="middle" class="font-mono" font-size="17" font-weight="800" fill="#2563EB">SDA (GPIO 40)</text>
+</g>
+<circle cx="1780" cy="650" r="6.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+<polyline points="1780,650 1780,675" fill="none" stroke="#EA580C" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <polyline points="1780,675 1780,689 1768,695 1792,705 1768,715 1792,725 1768,735 1780,741 1780,759" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+  <text x="1802" y="723" text-anchor="start" class="font-mono" font-size="18" font-weight="800" fill="#0F172A">4.7 kOhm</text>
+</g>
+<polyline points="1780,759 1780,800" fill="none" stroke="#7C3AED" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1780" cy="800" r="6.5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.5"/>
+<polyline points="1690,800 1870,800" fill="none" stroke="#7C3AED" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <rect x="1690.0" y="829" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="1780" y="851" text-anchor="middle" class="font-mono" font-size="17" font-weight="800" fill="#7C3AED">SCL (GPIO 41)</text>
+</g>
+<circle cx="2090" cy="650" r="6.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+<polyline points="2090,650 2090,675" fill="none" stroke="#EA580C" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <polyline points="2090,675 2090,689 2078,695 2102,705 2078,715 2102,725 2078,735 2090,741 2090,759" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+  <text x="2112" y="723" text-anchor="start" class="font-mono" font-size="18" font-weight="800" fill="#0F172A">4.7 kOhm</text>
+</g>
+<polyline points="2090,759 2090,800" fill="none" stroke="#0284C7" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="2090" cy="800" r="6.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.5"/>
+<polyline points="2000,800 2180,800" fill="none" stroke="#0284C7" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+  <rect x="1994.0" y="829" width="192" height="32" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+  <text x="2090" y="851" text-anchor="middle" class="font-mono" font-size="17" font-weight="800" fill="#0284C7">DHT22 (GPIO 4)</text>
+</g>
+<rect x="1244" y="916" width="1092" height="360" rx="12" fill="#F0FDF4" stroke="#15803D" stroke-width="3"/>
+<rect x="1244" y="916" width="1092" height="54" rx="10" fill="#166534"/>
+<text x="1274" y="952" class="font-sans blk-title">4. ACTIVE-LOW RELAY BOOT-SAFETY &amp; OPTO-ISOLATION</text>
+<g transform="translate(1280, 1005)">
+      <text x="0" y="0" class="font-sans" font-size="23" font-weight="800" fill="#0F172A">Pump Relay (GPIO 17) &amp; Grow-Light Relay (GPIO 1)</text>
+      <text x="0" y="42" class="font-mono" font-size="20" font-weight="700" fill="#166534">• LOGIC LOW  (0V)   = RELAY COIL ENERGIZED  -&gt; COM connected to NO (LOAD ON)</text>
+      <text x="0" y="82" class="font-mono" font-size="20" font-weight="700" fill="#991B1B">• LOGIC HIGH (3.3V) = RELAY COIL DE-ENERGIZED -&gt; COM open from NO (LOAD OFF)</text>
+      <text x="0" y="132" class="font-sans" font-size="21" font-weight="800" fill="#0F172A">Bootloader Anti-Glitch Sequence (code-esp/esp32.ino):</text>
+      <text x="0" y="168" class="font-mono" font-size="19" font-weight="700" fill="#334155">1. Pre-latch digitalWrite(PIN, HIGH) BEFORE pinMode(PIN, OUTPUT)</text>
+      <text x="0" y="202" class="font-mono" font-size="19" font-weight="700" fill="#334155">2. Prevents accidental pump/light surge during ESP32-S3 power-on or brownout reset</text>
+      <text x="0" y="236" class="font-mono" font-size="19" font-weight="700" fill="#334155">3. MQ-2 Analog Out: Add 2:1 voltage divider if sensor board output exceeds 3.1V</text>
+    </g>
+<g transform="translate(60,1378)">
+<rect x="0" y="-22" width="1484" height="86" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+<text x="20" y="10" class="font-sans" font-size="16" font-weight="800" fill="#475569">WIRE COLOR LEGEND</text>
+<line x1="20" y1="40" x2="50" y2="40" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/>
+<text x="58" y="46" class="font-sans" font-size="18" font-weight="700" fill="#0F172A">+5V Supply</text>
+<line x1="180.0" y1="40" x2="210.0" y2="40" stroke="#EA580C" stroke-width="6" stroke-linecap="round"/>
+<text x="218.0" y="46" class="font-sans" font-size="18" font-weight="700" fill="#0F172A">+3.3V Regulated</text>
+<line x1="389.0" y1="40" x2="419.0" y2="40" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+<text x="427.0" y="46" class="font-sans" font-size="18" font-weight="700" fill="#0F172A">Star GND</text>
+<line x1="529.4" y1="40" x2="559.4" y2="40" stroke="#B45309" stroke-width="6" stroke-linecap="round"/>
+<text x="567.4" y="46" class="font-sans" font-size="18" font-weight="700" fill="#0F172A">Isolated 12V/AC</text>
+<line x1="738.4" y1="40" x2="768.4" y2="40" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>
+<text x="776.4" y="46" class="font-sans" font-size="18" font-weight="700" fill="#0F172A">I2C SDA</text>
+<line x1="869.0" y1="40" x2="899.0" y2="40" stroke="#7C3AED" stroke-width="6" stroke-linecap="round"/>
+<text x="907.0" y="46" class="font-sans" font-size="18" font-weight="700" fill="#0F172A">I2C SCL</text>
+<line x1="999.6" y1="40" x2="1029.6" y2="40" stroke="#0284C7" stroke-width="6" stroke-linecap="round"/>
+<text x="1037.6" y="46" class="font-sans" font-size="18" font-weight="700" fill="#0F172A">3.3V Safe GPIO</text>
+</g>
+
+  <!-- Engineering Title Block -->
+  <g transform="translate(1570,1354)">
+    <rect x="0" y="0" width="794" height="110" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+    <line x1="0" y1="54" x2="794" y2="54" stroke="#0F172A" stroke-width="1.8"/>
+    <line x1="516" y1="0" x2="516" y2="110" stroke="#0F172A" stroke-width="1.8"/>
+    <line x1="660" y1="54" x2="660" y2="110" stroke="#0F172A" stroke-width="1.8"/>
+    <text x="16" y="21" class="font-sans tb-key">DRAWING TITLE</text>
+    <text x="16" y="45" class="font-sans" font-size="18" font-weight="800" fill="#0F172A">POWER DISTRIBUTION &amp; ELECTRICAL SAFETY</text>
+    <text x="532" y="21" class="font-sans tb-key">MCU / FIRMWARE</text>
+    <text x="532" y="45" class="font-mono" font-size="18" font-weight="800" fill="#0F172A">ESP32-S3 (esp32.ino)</text>
+    <text x="16" y="75" class="font-sans tb-key">ELECTRICAL STANDARD</text>
+    <text x="16" y="99" class="font-sans" font-size="18" font-weight="800" fill="#0F172A">5V/3.3V Rails | Level Shifting | Isolation</text>
+    <text x="532" y="75" class="font-sans tb-key">PROJECT</text>
+    <text x="532" y="99" class="font-sans" font-size="18" font-weight="800" fill="#0F172A">IOTREX</text>
+    <text x="676" y="75" class="font-sans tb-key">SHEET</text>
+    <text x="676" y="99" class="font-mono" font-size="18" font-weight="800" fill="#0F172A">4 / 5</text>
+  </g>
+
+</svg>

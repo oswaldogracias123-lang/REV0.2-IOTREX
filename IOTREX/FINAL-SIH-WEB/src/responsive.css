@@ -1,0 +1,1062 @@
+/* ============================================================================
+ * Global Responsive System — Phones, Tablets, Laptops & Wide Desktops
+ * ============================================================================ */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100dvh;
+    overflow-x: clip;
+}
+
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+}
+
+/* Touch-friendly controls across tablets & phones */
+button,
+a,
+input,
+select,
+textarea,
+label {
+    touch-action: manipulation;
+}
+
+/* Dashboard Sub-Navigation (Air / Water / Plant / Pest) */
+.sub-nav {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.sub-nav .nav-links2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 14px;
+    min-width: max-content;
+}
+
+.sub-nav .nav-links2 a {
+    white-space: nowrap;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================================================================
+ * TABLET & SMALL LAPTOP BREAKPOINT (<= 1024px)
+ * ============================================================================ */
+@media (max-width: 1024px) {
+    /* Public pages hero & split sections */
+    .hero,
+    .hero-text {
+        height: 460px;
+    }
+
+    .hero-content {
+        top: 40px !important;
+        left: 32px !important;
+        width: min(500px, calc(100% - 64px)) !important;
+        padding: 32px !important;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(32px, 5.5vw, 56px) !important;
+    }
+
+    .hero-content p {
+        font-size: clamp(16px, 2.6vw, 24px) !important;
+    }
+
+    .body {
+        padding: 36px 24px !important;
+        gap: 24px;
+    }
+
+    .Body-content {
+        width: 55% !important;
+        padding: 20px !important;
+    }
+
+    .body-image {
+        width: 42% !important;
+    }
+
+    /* Clean 2-column grid for ALL Temp / Humidity / Soil / Water stat cards */
+    .air-pollution-page .temp,
+    .air-pollution-page .hum,
+    .water-quality-page .temp,
+    .water-quality-page .hum,
+    .plant-health-page .temp,
+    .plant-health-page .hum,
+    .pest-detection-page .temp,
+    .pest-detection-page .hum {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+        width: 100% !important;
+        margin-top: 16px !important;
+    }
+
+    /* CRITICAL FIX: override desktop width: 25% so every card fills 100% of its grid cell */
+    .air-pollution-page .temp > div,
+    .air-pollution-page .hum > div,
+    .water-quality-page .temp > div,
+    .water-quality-page .hum > div,
+    .plant-health-page .temp > div,
+    .plant-health-page .hum > div,
+    .pest-detection-page .temp > div,
+    .pest-detection-page .hum > div {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 16px !important;
+        border-radius: 10px !important;
+        box-sizing: border-box !important;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+    }
+
+    /* Clean 2-column grid for right-hand overview cards (override inline-block width: 48%) */
+    .air-pollution-page .right,
+    .water-quality-page .right,
+    .plant-health-page .right,
+    .pest-detection-page .right {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+        align-content: start !important;
+    }
+
+    .air-pollution-page .right > div,
+    .water-quality-page .right > div,
+    .plant-health-page .right > div,
+    .pest-detection-page .right > div {
+        width: 100% !important;
+        min-width: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        margin: 0 !important;
+        padding: 16px !important;
+        border-radius: 10px !important;
+        box-sizing: border-box !important;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .air-pollution-page .left > div,
+    .water-quality-page .left > div,
+    .plant-health-page .left > div,
+    .pest-detection-page .left > div {
+        width: 100% !important;
+        border-radius: 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    .air-pollution-page .graph,
+    .water-quality-page .graph,
+    .plant-health-page .graph,
+    .pest-detection-page .graph {
+        width: 100% !important;
+        padding: 14px !important;
+    }
+}
+
+/* ============================================================================
+ * TABLET PORTRAIT & PHONE BREAKPOINT (<= 768px)
+ * ============================================================================ */
+@media (max-width: 768px) {
+    /* Sub-nav scrolls smoothly left/right on phones */
+    .sub-nav .nav-links2 {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding: 8px 12px;
+    }
+
+    /* Public pages */
+    .hero,
+    .hero-text {
+        height: 380px !important;
+    }
+
+    .hero-content {
+        top: 24px !important;
+        left: 16px !important;
+        right: 16px !important;
+        width: calc(100% - 32px) !important;
+        padding: 22px !important;
+    }
+
+    .body {
+        flex-direction: column !important;
+        padding: 28px 16px !important;
+        min-height: auto !important;
+    }
+
+    .Body-content,
+    .body-image {
+        width: 100% !important;
+        padding: 10px 0 !important;
+    }
+
+    .Body-content h1 {
+        font-size: 28px !important;
+    }
+
+    .body-image img {
+        height: 240px !important;
+    }
+
+    /* Auth pages (Login / Register) */
+    .login-container,
+    .register-container {
+        flex-direction: column !important;
+        min-height: 100dvh;
+    }
+
+    .login-left,
+    .register-left,
+    .login-right,
+    .register-right {
+        width: 100% !important;
+        min-height: auto !important;
+        padding: 28px 18px !important;
+    }
+
+    .form-box {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 24px 18px !important;
+    }
+
+    /* Dashboard outer wrappers */
+    .air-pollution-page .dashboard1,
+    .water-quality-page .dashboard1,
+    .plant-health-page .dashboard1,
+    .pest-detection-page .dashboard1,
+    .air-pollution-page .dashboard2,
+    .water-quality-page .dashboard2,
+    .plant-health-page .dashboard2,
+    .pest-detection-page .dashboard2,
+    .air-pollution-page .graphs,
+    .water-quality-page .graphs,
+    .plant-health-page .graphs,
+    .pest-detection-page .graphs {
+        padding: 12px !important;
+    }
+
+    .air-pollution-page .overview,
+    .water-quality-page .overview,
+    .plant-health-page .overview,
+    .pest-detection-page .overview,
+    .air-pollution-page .controls,
+    .water-quality-page .controls,
+    .plant-health-page .controls,
+    .pest-detection-page .controls,
+    .air-pollution-page .glayout,
+    .water-quality-page .glayout,
+    .plant-health-page .glayout,
+    .pest-detection-page .glayout {
+        padding: 14px !important;
+        border-radius: 12px !important;
+    }
+
+    .air-pollution-page .main,
+    .water-quality-page .main,
+    .plant-health-page .main,
+    .pest-detection-page .main {
+        flex-direction: column !important;
+        gap: 14px !important;
+    }
+
+    .air-pollution-page .left,
+    .air-pollution-page .right,
+    .water-quality-page .left,
+    .water-quality-page .right,
+    .plant-health-page .left,
+    .plant-health-page .right,
+    .pest-detection-page .left,
+    .pest-detection-page .right {
+        width: 100% !important;
+    }
+
+    /* Metric card typography scaled cleanly for phones & tabs */
+    .air-pollution-page .temp h2,
+    .air-pollution-page .hum h2,
+    .water-quality-page .temp h2,
+    .water-quality-page .hum h2,
+    .plant-health-page .hum h2,
+    .pest-detection-page .hum h2,
+    .air-pollution-page .right h2,
+    .water-quality-page .right h2,
+    .plant-health-page .right h2,
+    .pest-detection-page .right h2 {
+        font-size: 12px !important;
+        line-height: 1.35 !important;
+        letter-spacing: 0.4px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .air-pollution-page .unit,
+    .water-quality-page .unit,
+    .plant-health-page .unit,
+    .pest-detection-page .unit {
+        font-size: clamp(20px, 5.5vw, 28px) !important;
+        margin-top: 6px !important;
+        line-height: 1.2 !important;
+        word-break: break-word !important;
+    }
+
+    .air-pollution-page .status .unit,
+    .water-quality-page .status .unit,
+    .plant-health-page .status .unit,
+    .pest-detection-page .status .unit {
+        font-size: clamp(26px, 7vw, 34px) !important;
+    }
+
+    /* Graphs & insights stack cleanly */
+    .air-pollution-page .gly1,
+    .air-pollution-page .gly2,
+    .water-quality-page .gly1,
+    .water-quality-page .gly2,
+    .plant-health-page .gly1,
+    .plant-health-page .gly2,
+    .pest-detection-page .gly1,
+    .pest-detection-page .gly2,
+    .air-pollution-page .insights,
+    .water-quality-page .insights,
+    .plant-health-page .insights,
+    .pest-detection-page .insights {
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+
+    .air-pollution-page .c1,
+    .air-pollution-page .c2,
+    .air-pollution-page .c3,
+    .air-pollution-page .c4,
+    .air-pollution-page .c5,
+    .air-pollution-page .c6,
+    .air-pollution-page .c7,
+    .water-quality-page .c1,
+    .water-quality-page .c2,
+    .water-quality-page .c3,
+    .water-quality-page .c4,
+    .water-quality-page .c5,
+    .water-quality-page .c6,
+    .water-quality-page .c7,
+    .plant-health-page .c1,
+    .plant-health-page .c2,
+    .plant-health-page .c3,
+    .plant-health-page .c4,
+    .pest-detection-page .c1,
+    .pest-detection-page .c2,
+    .pest-detection-page .c3,
+    .pest-detection-page .c4 {
+        width: 100% !important;
+        min-height: 240px !important;
+        height: 260px !important;
+        border-radius: 10px !important;
+    }
+
+    /* Controls panel */
+    .air-pollution-page .panel,
+    .water-quality-page .panel,
+    .plant-health-page .panel,
+    .pest-detection-page .panel {
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    .air-pollution-page .exn,
+    .water-quality-page .exn,
+    .plant-health-page .exn,
+    .pest-detection-page .exn,
+    .air-pollution-page .modes,
+    .water-quality-page .modes,
+    .plant-health-page .modes,
+    .pest-detection-page .modes,
+    .air-pollution-page .filters,
+    .water-quality-page .filters,
+    .plant-health-page .filters,
+    .pest-detection-page .filters {
+        width: 100% !important;
+        border-radius: 10px !important;
+    }
+
+    .m1 {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    .m1 label {
+        min-height: 40px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 1 1 auto !important;
+        border-radius: 6px !important;
+    }
+
+    .air-pollution-page .filters button,
+    .water-quality-page .filters button,
+    .plant-health-page .filters button,
+    .pest-detection-page .filters button,
+    .dlayout button {
+        min-height: 42px;
+        flex: 1 1 auto;
+        border-radius: 6px;
+    }
+
+    /* Modals fit phone screens */
+    .camera-modal-container,
+    .nutrient-modal-content {
+        width: 94vw !important;
+        max-width: 94vw !important;
+        max-height: 90dvh !important;
+        overflow-y: auto !important;
+    }
+
+    /* Profile & Notifications pages */
+    .notifications-page,
+    .profile-page {
+        padding: 16px 12px !important;
+    }
+}
+
+/* ============================================================================
+ * COMPACT PHONE BREAKPOINT (<= 480px)
+ * ============================================================================ */
+@media (max-width: 480px) {
+    /* Clean 2x2 grid for Current/Avg/Min/Max boxes on phones (compact & scannable) */
+    .air-pollution-page .temp,
+    .air-pollution-page .hum,
+    .water-quality-page .temp,
+    .water-quality-page .hum,
+    .plant-health-page .temp,
+    .plant-health-page .hum,
+    .pest-detection-page .temp,
+    .pest-detection-page .hum {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .air-pollution-page .temp > div,
+    .air-pollution-page .hum > div,
+    .water-quality-page .temp > div,
+    .water-quality-page .hum > div,
+    .plant-health-page .temp > div,
+    .plant-health-page .hum > div,
+    .pest-detection-page .temp > div,
+    .pest-detection-page .hum > div {
+        padding: 12px !important;
+    }
+
+    /* Stack overview right-hand cards to 1 column on very narrow phones */
+    .air-pollution-page .right,
+    .water-quality-page .right,
+    .plant-health-page .right,
+    .pest-detection-page .right {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+
+    .air-pollution-page .head h1,
+    .water-quality-page .head h1,
+    .plant-health-page .head h1,
+    .pest-detection-page .head h1 {
+        font-size: 20px !important;
+    }
+
+    .hero,
+    .hero-text {
+        height: 320px !important;
+    }
+
+    .hero-content {
+        padding: 16px !important;
+    }
+}
+
+
+/* ==========================================================================
+   Smart Recommendations & Alerts Upgrade (Prioritized Cards + Action Hints)
+   ========================================================================== */
+.smart-rec-item {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px !important;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    border-left-width: 4px;
+    margin-bottom: 10px;
+    background: #ffffff;
+    list-style: none;
+}
+
+.smart-rec-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.smart-rec-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.smart-rec-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+.smart-rec-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.smart-rec-action {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: #334155;
+}
+
+.event-action-hint {
+    margin-top: 6px;
+    padding: 6px 10px;
+    background: #f8fafc;
+    border-left: 3px solid #16a34a;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #1e293b;
+}
+
+.notification-action-hint {
+    margin-top: 8px;
+    padding: 6px 10px;
+    background: #f0fdf4;
+    border-left: 3px solid #15803d;
+    border-radius: 4px;
+    font-size: 12.5px;
+    color: #14532d;
+}
+
+
+/* ==========================================================================
+   Global Button Alignment & Devanagari (Hindi / Marathi) Optical Centering
+   ========================================================================== */
+button,
+.audio-voice-btn,
+.lang-pill-opt,
+.filter-tab,
+.btn-primary,
+.btn-secondary,
+.btn-mark-read,
+.downc button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* Devanagari scripts (Hindi & Marathi) have taller descender metrics in system fonts;
+   normalize font stack & apply optical vertical centering so labels sit dead-center inside buttons. */
+html[lang="hi"] body,
+html[lang="mr"] body {
+    font-family: 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html[lang="hi"] button,
+html[lang="mr"] button,
+html[lang="hi"] .audio-voice-btn,
+html[lang="mr"] .audio-voice-btn,
+html[lang="hi"] .nav-links .Dashboard a,
+html[lang="mr"] .nav-links .Dashboard a {
+    line-height: 1.15;
+    vertical-align: middle;
+}
+
+html[lang="hi"] .audio-voice-btn > span:last-child,
+html[lang="mr"] .audio-voice-btn > span:last-child {
+    display: inline-block;
+    transform: translateY(1.5px);
+}
+
+html[lang="hi"] button:not(.lang-pill-opt):not(.nav-hamburger-btn):not(.audio-voice-btn),
+html[lang="mr"] button:not(.lang-pill-opt):not(.nav-hamburger-btn):not(.audio-voice-btn) {
+    padding-top: calc(0.55em + 1.5px);
+    padding-bottom: calc(0.55em - 1px);
+}
+
+.lang-pill-opt {
+    line-height: 1.15;
+    min-height: 24px;
+}
+
+
+/* ==========================================================================
+   Enhanced Phone & Tablet Responsive Polish (All Pages + Kisan Hub + Voice)
+   ========================================================================== */
+html, body, #root {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+@media (max-width: 1024px) {
+    .kisan-hub-page .kisan-kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+    .kisan-hub-page .kisan-kpi-strip > .status {
+        grid-column: 1 / -1;
+    }
+    .kisan-hub-page .easy-stepper-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .kisan-hub-page .govt-rate-row {
+        grid-template-columns: 1fr auto 120px auto !important;
+        gap: 10px !important;
+    }
+    .notifications-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Compact 3-way EN | हिन्दी | मराठी pill next to mobile hamburger */
+    .nav-mobile-controls .lang-pill-opt {
+        padding: 3px 6px !important;
+        font-size: 10.5px !important;
+    }
+
+    /* Smart recommendation & notification cards stack button cleanly below text */
+    .smart-rec-item,
+    .notification-card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+    }
+    .smart-rec-item .audio-voice-btn,
+    .notification-card .card-right {
+        align-self: flex-start !important;
+    }
+
+    /* Kisan Hub tablet/phone polish */
+    .kisan-hub-page .kisan-kpi-strip {
+        grid-template-columns: 1fr !important;
+    }
+    .kisan-hub-page .crop-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+    .kisan-hub-page .govt-rate-row {
+        grid-template-columns: 1fr auto !important;
+        gap: 8px !important;
+    }
+    .kisan-hub-page .govt-own-price-input,
+    .kisan-hub-page .govt-rate-row .kisan-primary-btn {
+        width: 100% !important;
+    }
+    .kisan-hub-page .khata-table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+    }
+    .kisan-hub-page .head h1 {
+        font-size: 18px !important;
+    }
+
+    /* Floating Ask IOTREX Voice Assistant fits cleanly on phones */
+    .ask-iotrex-root {
+        right: 12px !important;
+        bottom: 12px !important;
+    }
+    .ask-iotrex-fab {
+        padding: 10px 14px !important;
+        font-size: 12.5px !important;
+    }
+    .ask-iotrex-panel {
+        width: calc(100vw - 24px) !important;
+        max-height: 72dvh !important;
+        bottom: 50px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .kisan-hub-page .crop-cards-grid,
+    .kisan-hub-page .easy-stepper-grid,
+    .kisan-hub-page .khata-summary-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .kisan-hub-page .govt-rate-row {
+        grid-template-columns: 1fr !important;
+    }
+    .nav-mobile-controls {
+        gap: 6px !important;
+    }
+    .nav-mobile-controls .lang-pill-opt {
+        padding: 2px 5px !important;
+        font-size: 10px !important;
+    }
+}
+
+
+/* ==========================================================================
+   100x Phone & Tablet Image + Layout Optimization for Public Pages
+   (Home, About, Monitoring, Contact, DashboardLanding, Login, Register)
+   ========================================================================== */
+
+/* Crisp dark gradient scrim on all Hero Banners so white text is always readable */
+.hero {
+    height: auto !important;
+}
+
+.hero-text {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.hero-text::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(12, 36, 10, 0.65) 0%, rgba(12, 36, 10, 0.28) 65%, rgba(0, 0, 0, 0.15) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-text img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+}
+
+.hero-content {
+    z-index: 2 !important;
+}
+
+/* Tablet Optimization (<= 1024px) */
+@media (max-width: 1024px) {
+    .hero-text {
+        height: 440px !important;
+    }
+
+    .hero-content {
+        top: 50% !important;
+        left: 0 !important;
+        transform: translateY(-50%) !important;
+        width: 100% !important;
+        max-width: 720px !important;
+        padding: 28px 36px !important;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(36px, 6vw, 54px) !important;
+        line-height: 1.12 !important;
+        margin-bottom: 12px !important;
+    }
+
+    .hero-content p {
+        font-size: clamp(17px, 2.6vw, 24px) !important;
+        line-height: 1.4 !important;
+        margin-bottom: 0 !important;
+    }
+
+    /* Home split sections */
+    .body,
+    .body2 {
+        padding: 40px 24px !important;
+        gap: 28px !important;
+        min-height: auto !important;
+    }
+
+    .Body-content,
+    .Body2-content {
+        width: 52% !important;
+        padding: 12px !important;
+    }
+
+    .Body-content h1,
+    .Body2-content h1 {
+        font-size: clamp(26px, 3.6vw, 34px) !important;
+    }
+
+    .body-image,
+    .body2-image {
+        width: 48% !important;
+    }
+
+    .body-image img,
+    .body2-image img {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 4 / 3 !important;
+        object-fit: cover !important;
+        object-position: center !important;
+    }
+
+    /* Home photo galleries */
+    .services,
+    .services2 {
+        padding: 44px 24px !important;
+    }
+
+    .services h2,
+    .services2 h2 {
+        font-size: clamp(26px, 4vw, 34px) !important;
+    }
+
+    .services-container,
+    .services2-container {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+    }
+
+    .pcard1, .pcard2, .pcard3,
+    .pcard4, .pcard5, .pcard6 {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .pcard1 img, .pcard2 img, .pcard3 img,
+    .pcard4 img, .pcard5 img, .pcard6 img {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 4 / 3 !important;
+        object-fit: cover !important;
+        object-position: center !important;
+    }
+
+    /* About & Monitoring alternating feature cards */
+    .section {
+        width: 94% !important;
+        padding: 36px 12px !important;
+    }
+
+    .card1, .card2, .card3, .card4, .card5, .card6, .card7 {
+        gap: 28px !important;
+        margin-bottom: 40px !important;
+        padding: 22px !important;
+    }
+
+    .image1, .image2, .image3, .image4, .image5, .image6, .image7 {
+        width: 46% !important;
+    }
+
+    .image1 img, .image2 img, .image3 img, .image4 img,
+    .image5 img, .image6 img, .image7 img {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 4 / 3 !important;
+        object-fit: cover !important;
+    }
+
+    .content1, .content2, .content3, .content4, .content5, .content6, .content7 {
+        width: 54% !important;
+    }
+}
+
+/* Phone Optimization (<= 768px) */
+@media (max-width: 768px) {
+    .hero-text {
+        height: 320px !important;
+    }
+
+    .hero-content {
+        padding: 20px 18px !important;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(26px, 7.5vw, 38px) !important;
+    }
+
+    .hero-content p {
+        font-size: clamp(14.5px, 4vw, 18px) !important;
+    }
+
+    /* Home split sections stack cleanly with crisp 16:10 hero photos */
+    .body,
+    .body2 {
+        flex-direction: column-reverse !important;
+        padding: 28px 16px !important;
+        gap: 18px !important;
+    }
+
+    .Body-content,
+    .Body2-content,
+    .body-image,
+    .body2-image {
+        width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .Body-content h1,
+    .Body2-content h1 {
+        font-size: 24px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .Body-content p,
+    .Body2-content p {
+        font-size: 15px !important;
+        line-height: 1.6 !important;
+    }
+
+    .body-image img,
+    .body2-image img {
+        aspect-ratio: 16 / 10 !important;
+    }
+
+    /* Home photo galleries: 2 columns on wider phones, 1 column on narrow phones */
+    .services,
+    .services2 {
+        padding: 32px 16px !important;
+    }
+
+    .services h3,
+    .services2 h3 {
+        font-size: 16px !important;
+    }
+
+    .services h2,
+    .services2 h2 {
+        font-size: 23px !important;
+    }
+
+    .services-intro,
+    .services2-intro {
+        font-size: 15px !important;
+        line-height: 1.5 !important;
+    }
+
+    .services-container,
+    .services2-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        margin-top: 20px !important;
+    }
+
+    .services-container > :last-child,
+    .services2-container > :last-child {
+        grid-column: 1 / -1;
+    }
+
+    .services-container > :last-child img,
+    .services2-container > :last-child img {
+        aspect-ratio: 16 / 9 !important;
+    }
+
+    .dtext {
+        min-height: auto !important;
+        padding: 32px 16px !important;
+    }
+
+    .dtext-content h1 {
+        font-size: 26px !important;
+    }
+
+    .dtext-content p {
+        font-size: 15px !important;
+    }
+
+    /* About & Monitoring cards stack cleanly: image always on top, full width 16:10 */
+    .section {
+        width: 100% !important;
+        padding: 20px 14px !important;
+    }
+
+    .card1, .card2, .card3, .card4, .card5, .card6, .card7 {
+        flex-direction: column !important;
+        gap: 16px !important;
+        margin-bottom: 24px !important;
+        padding: 16px !important;
+        border: 1px solid #e2ece0;
+    }
+
+    .image1, .image2, .image3, .image4, .image5, .image6, .image7,
+    .content1, .content2, .content3, .content4, .content5, .content6, .content7 {
+        width: 100% !important;
+    }
+
+    .image1 img, .image2 img, .image3 img, .image4 img,
+    .image5 img, .image6 img, .image7 img {
+        aspect-ratio: 16 / 10 !important;
+    }
+
+    .content1 h2, .content2 h2, .content3 h2, .content4 h2,
+    .content5 h2, .content6 h2, .content7 h2 {
+        font-size: 21px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .content1 p, .content2 p, .content3 p, .content4 p,
+    .content5 p, .content6 p, .content7 p {
+        font-size: 14.5px !important;
+        line-height: 1.6 !important;
+        margin-bottom: 10px !important;
+    }
+
+    /* Contact page */
+    .Text1 {
+        padding: 28px 16px !important;
+    }
+
+    .Text1 h2 {
+        font-size: 24px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-text {
+        height: 270px !important;
+    }
+
+    .services-container,
+    .services2-container {
+        grid-template-columns: 1fr !important;
+    }
+
+    .services-container > :last-child img,
+    .services2-container > :last-child img {
+        aspect-ratio: 16 / 10 !important;
+    }
+}

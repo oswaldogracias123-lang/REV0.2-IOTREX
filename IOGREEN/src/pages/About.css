@@ -1,0 +1,464 @@
+@layer base { * { box-sizing: border-box; } }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #222;
+}
+.hero {
+    height: 500px;
+    padding: 0;
+}
+.hero-text {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    overflow: hidden;
+}
+.hero-text img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.hero-content {
+    position: absolute;
+    top: 80px;
+    left: 80px;
+    width: 500px;
+    padding: 70px;
+    z-index: 1;
+}
+.hero-content h1 {
+    color: white;
+    font-size: 70px;
+    margin-bottom: 15px;
+}
+.hero-content p {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+.section {
+    width: 70%;
+    padding: 70px 80px;
+    background-color: #ffffff;
+    margin: 0 auto;
+}
+.card1,
+.card2,
+.card3,
+.card4,
+.card5,
+.card6,
+.card7 {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    margin-bottom: 80px;
+}
+.card2,
+.card4,
+.card6 {
+    flex-direction: row-reverse;
+}
+.image1,
+.image2,
+.image3,
+.image4,
+.image5,
+.image6,
+.image7 {
+    width: 40%;
+}
+.image1 img,
+.image2 img,
+.image3 img,
+.image4 img,
+.image5 img,
+.image6 img,
+.image7 img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+.content1,
+.content2,
+.content3,
+.content4,
+.content5,
+.content6,
+.content7 {
+    width: 50%;
+}
+.content1 h2,
+.content2 h2,
+.content3 h2,
+.content4 h2,
+.content5 h2,
+.content6 h2,
+.content7 h2 {
+    color: #4d9021;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+.content1 p,
+.content2 p,
+.content3 p,
+.content4 p,
+.content5 p,
+.content6 p,
+.content7 p {
+    color: #555555;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+
+/* ==========================================================================
+   Founders Section — Clean IOTREX Architectural Styling
+   ========================================================================== */
+.founders-section {
+    width: 100%;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(101, 179, 46, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(18, 69, 0, 0.07) 0%, transparent 45%),
+        linear-gradient(180deg, #f6faf4 0%, #eaf3e5 100%);
+    padding: 84px 24px 96px;
+    border-top: 2px solid #65b32e;
+    position: relative;
+}
+
+.founders-container {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.founders-header {
+    text-align: center;
+    margin-bottom: 56px;
+}
+
+.founders-eyebrow {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 2.6px;
+    color: #164f06;
+    background-color: #ffffff;
+    border: 1px solid #b5d9a5;
+    border-radius: 999px;
+    padding: 7px 20px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(18, 69, 0, 0.07);
+}
+
+.founders-header h2 {
+    font-size: 40px;
+    font-weight: 800;
+    color: #0b2e00;
+    letter-spacing: 1px;
+    margin: 0 0 14px;
+    line-height: 1.12;
+}
+
+.founders-title-rule {
+    width: 76px;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #124500 0%, #65b32e 100%);
+    margin: 0 auto 18px;
+}
+
+.founders-header p {
+    font-size: 16px;
+    color: #3d5436;
+    max-width: 660px;
+    margin: 0 auto;
+    line-height: 1.68;
+}
+
+.founders-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 38px;
+    align-items: stretch;
+}
+
+.founder-card {
+    background: linear-gradient(180deg, #ffffff 0%, #fafdf8 100%);
+    border: 1px solid #cfe3c6;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 48px rgba(12, 48, 0, 0.09);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.founder-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 64px rgba(12, 48, 0, 0.16);
+    border-color: #65b32e;
+}
+
+.founder-card-banner {
+    position: relative;
+    height: 126px;
+    width: 100%;
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.04) 0px,
+            rgba(255, 255, 255, 0.04) 1px,
+            transparent 1px,
+            transparent 14px
+        ),
+        radial-gradient(circle at 84% 20%, rgba(163, 230, 53, 0.34) 0%, transparent 50%),
+        radial-gradient(circle at 16% 85%, rgba(101, 179, 46, 0.28) 0%, transparent 52%),
+        linear-gradient(135deg, #092600 0%, #154c06 50%, #3a8b17 100%);
+    border-bottom: 3px solid #65b32e;
+    flex-shrink: 0;
+}
+
+.founder-banner-mark {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 2.4px;
+    color: rgba(255, 255, 255, 0.55);
+    user-select: none;
+}
+
+.founder-avatar-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -110px;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.founder-photo-wrap {
+    width: 214px;
+    height: 214px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 6px solid #ffffff;
+    outline: 3.5px solid #65b32e;
+    overflow: hidden;
+    box-shadow: 0 16px 38px rgba(12, 48, 0, 0.24);
+    flex-shrink: 0;
+    transition: box-shadow 0.3s ease, outline-color 0.3s ease;
+}
+
+.founder-card:hover .founder-photo-wrap {
+    box-shadow: 0 20px 46px rgba(101, 179, 46, 0.36);
+    outline-color: #124500;
+}
+
+.founder-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 14%;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Match face scale & eye-line symmetry between both studio portraits */
+.founder-photo--oswaldo img {
+    transform: scale(1.16);
+    object-position: center 16%;
+}
+
+.founder-card:hover .founder-photo--oswaldo img {
+    transform: scale(1.22);
+}
+
+.founder-photo--tarannum img {
+    transform: scale(1.03);
+    object-position: center 12%;
+}
+
+.founder-card:hover .founder-photo--tarannum img {
+    transform: scale(1.09);
+}
+
+.founder-role-badge {
+    margin-top: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #0d3600 0%, #1f610a 100%);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 6px 20px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    box-shadow: 0 6px 16px rgba(18, 69, 0, 0.2);
+}
+
+.founder-role-badge::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #a3e635;
+    box-shadow: 0 0 8px #a3e635;
+    display: inline-block;
+}
+
+.founder-info {
+    padding: 18px 34px 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    text-align: center;
+}
+
+.founder-name-row h3 {
+    font-size: 27px;
+    font-weight: 800;
+    color: #0b2e00;
+    margin: 0 0 6px;
+    letter-spacing: -0.2px;
+}
+
+.founder-role-line {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #347713;
+    letter-spacing: 0.3px;
+}
+
+.founder-divider {
+    width: 56px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #124500 0%, #65b32e 100%);
+    margin: 16px auto;
+}
+
+.founder-bio {
+    font-size: 15px;
+    color: #42523f;
+    line-height: 1.72;
+    margin: 0 0 24px;
+    flex: 1;
+    max-width: 430px;
+}
+
+.founder-pillars {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 18px;
+    width: 100%;
+    border-top: 1px solid #e1ede0;
+}
+
+.founder-pillars span {
+    font-size: 12px;
+    font-weight: 700;
+    color: #144005;
+    background-color: #edf7e8;
+    border: 1px solid #c2dfB4;
+    border-radius: 999px;
+    padding: 6px 14px;
+    letter-spacing: 0.15px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.founder-pillars span:hover {
+    background-color: #dcf0d2;
+    border-color: #65b32e;
+    color: #0b2e00;
+    transform: translateY(-1px);
+}
+
+.founder-links {
+    margin-top: 26px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.founder-linkedin-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 236px;
+    background: linear-gradient(135deg, #0d3600 0%, #20630b 100%);
+    color: #ffffff;
+    border: 1px solid #124500;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    padding: 13px 26px;
+    text-decoration: none;
+    text-transform: uppercase;
+    box-shadow: 0 8px 20px rgba(18, 69, 0, 0.22);
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.founder-li-icon {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.founder-linkedin-btn:hover {
+    background: linear-gradient(135deg, #4b941d 0%, #65b32e 100%);
+    border-color: #65b32e;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(101, 179, 46, 0.34);
+}
+
+@media (max-width: 820px) {
+    .founders-section {
+        padding: 52px 16px 64px;
+    }
+    .founders-header {
+        margin-bottom: 36px;
+    }
+    .founders-header h2 {
+        font-size: 28px;
+    }
+    .founders-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        max-width: 440px;
+        margin: 0 auto;
+    }
+    .founder-card-banner {
+        height: 94px;
+    }
+    .founder-avatar-section {
+        margin-top: -84px;
+    }
+    .founder-photo-wrap {
+        width: 176px;
+        height: 176px;
+    }
+    .founder-info {
+        padding: 16px 22px 28px;
+    }
+    .founder-name-row h3 {
+        font-size: 23px;
+    }
+}

@@ -1,0 +1,546 @@
+/* ==========================================================================
+   IOTREX IP & Wi-Fi Configuration Page Stylesheet
+   Sharp rectangular geometry (ZERO curved boxes anywhere on the page)
+   Direct Raspberry Pi Wi-Fi management + Backend Mode Display
+   ========================================================================== */
+
+@layer base { * { box-sizing: border-box; } }
+
+.ipconfig-page {
+    background: #ffffff;
+    color: #222222;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+.ipconfig-wrapper {
+    max-width: 1200px;
+    width: 90%;
+    margin: 0 auto;
+    padding: 40px 0 80px;
+}
+
+/* ==========================================================================
+   Header Banner
+   ========================================================================== */
+.ipconfig-hero {
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.badge-item {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    padding: 5px 10px;
+    border-radius: 0;
+    text-transform: uppercase;
+}
+
+.route-badge {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+.host-badge {
+    background: #e6f4ea;
+    border: 1px solid #b7e1cd;
+    color: #137333;
+}
+
+.status-badge {
+    background: #65b32e;
+    color: #ffffff;
+}
+
+.ipconfig-hero h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 12px;
+    line-height: 1.2;
+}
+
+.ipconfig-lead {
+    font-size: 16px;
+    color: #64748b;
+    line-height: 1.6;
+    max-width: 900px;
+}
+
+/* ==========================================================================
+   Modes Overview Card (Backend Evaluated 3 Modes)
+   ========================================================================== */
+.modes-overview-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0;
+    padding: 25px;
+    margin-bottom: 35px;
+}
+
+.modes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.modes-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.active-pill {
+    background: #65b32e;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 6px 14px;
+    border-radius: 0;
+    text-transform: uppercase;
+}
+
+.modes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.mode-box {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 0;
+    padding: 18px;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.mode-box.active {
+    border-color: #65b32e;
+    background: #fbfdf9;
+    box-shadow: 0 4px 14px rgba(101, 179, 46, 0.15);
+}
+
+.mode-tag {
+    font-size: 11px;
+    font-weight: 800;
+    color: #65b32e;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.mode-box h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.mode-box p {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.mode-status-text {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: #94a3b8;
+}
+
+.mode-box.active .mode-status-text {
+    color: #16a34a;
+}
+
+.backend-logic-note {
+    background: #ffffff;
+    border-left: 4px solid #65b32e;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.5;
+}
+
+.backend-logic-note b {
+    color: #0f172a;
+}
+
+/* ==========================================================================
+   2-Column Layout
+   ========================================================================== */
+.config-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.config-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0;
+    padding: 30px;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.card-top h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.btn-refresh {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 0;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+}
+
+.btn-refresh:hover:not(:disabled) {
+    background: #e2e8f0;
+}
+
+.card-desc {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* Current Wi-Fi Status Bar */
+.current-wifi-banner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #65b32e;
+    border-radius: 0;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+}
+
+.status-indicator-dot {
+    width: 10px;
+    height: 10px;
+    background: #16a34a;
+    border-radius: 0;
+    flex-shrink: 0;
+}
+
+.wifi-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.wifi-info-item .label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+.wifi-info-item .value {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* Feedback Banner */
+.feedback-alert {
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    border-radius: 0;
+}
+
+.feedback-alert.success {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+}
+
+.feedback-alert.error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+/* Forms */
+.wifi-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+}
+
+.input-group input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 0;
+    font-size: 14px;
+    color: #0f172a;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #65b32e;
+}
+
+.input-group select {
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 0;
+    background: #f8fafc;
+    font-size: 13px;
+    color: #334155;
+    outline: none;
+}
+
+.btn-toggle-pw {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 0;
+    padding: 0 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+}
+
+.btn-primary-action {
+    background: #65b32e;
+    color: #ffffff;
+    border: none;
+    border-radius: 0;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary-action:hover:not(:disabled) {
+    background: #529424;
+}
+
+.btn-primary-action:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-help-text {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+/* Service List */
+.service-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.service-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0;
+    padding: 14px 16px;
+}
+
+.service-info b {
+    display: block;
+    font-size: 14px;
+    color: #0f172a;
+    margin-bottom: 3px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+.service-info p {
+    font-size: 12px;
+    color: #64748b;
+    margin: 0;
+}
+
+.status-label {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 0;
+}
+
+.status-label.green {
+    background: #e6f4ea;
+    color: #137333;
+    border: 1px solid #b7e1cd;
+}
+
+.service-tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 0;
+}
+
+.service-tag.active {
+    background: #65b32e;
+    color: #ffffff;
+}
+
+/* Camera Box */
+.camera-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.camera-box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #1e293b;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.live-feed-viewport {
+    margin-top: 12px;
+    background: #000000;
+    border-radius: 0;
+    padding: 6px;
+}
+
+.live-feed-viewport img {
+    width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    display: block;
+    border-radius: 0;
+}
+
+.feed-caption {
+    display: block;
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 6px;
+    text-align: center;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+/* Test Pipeline Box */
+.test-pipeline-box {
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 0;
+    padding: 18px;
+    text-align: center;
+}
+
+.test-pipeline-box b {
+    display: block;
+    font-size: 14px;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.test-pipeline-box p {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 14px;
+    line-height: 1.4;
+}
+
+.btn-secondary-action {
+    background: #1e293b;
+    color: #ffffff;
+    border: none;
+    border-radius: 0;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-secondary-action:hover:not(:disabled) {
+    background: #0f172a;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .modes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .config-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .ipconfig-wrapper {
+        width: 94%;
+        padding: 30px 0;
+    }
+}

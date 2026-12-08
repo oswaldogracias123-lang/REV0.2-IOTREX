@@ -30,6 +30,9 @@ pnpm-debug.log*
 tools/live_serial.log
 tools/serial_cmd_queue.txt
 
+# Model weights (large binaries > 50MB)
+*.pt
+
 # OS & Editor files
 .DS_Store
 .idea/
