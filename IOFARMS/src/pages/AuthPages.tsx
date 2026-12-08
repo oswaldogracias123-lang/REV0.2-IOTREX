@@ -11,13 +11,13 @@ import BlurText from '@/components/BlurText';
 
 const loginSchema = z.object({
   email: z.string().email('Enter a valid email address'),
-  password: z.string().min(8, 'Password must be at least 8 characters'),
+  password: z.string().min(6, 'Password must be at least 6 characters'),
 });
 
 const registerSchema = loginSchema
   .extend({
     fullName: z.string().min(2, 'Enter your full name'),
-    confirmPassword: z.string().min(8, 'Confirm your password'),
+    confirmPassword: z.string().min(6, 'Confirm your password'),
   })
   .refine((d) => d.password === d.confirmPassword, {
     message: 'Passwords do not match',
@@ -137,7 +137,7 @@ export function LoginPage() {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Minimum 8 characters"
+            placeholder="Minimum 6 characters"
           />
         </div>
         {error ? <p className="text-xs font-medium text-destructive">{error}</p> : null}
@@ -232,7 +232,7 @@ export function RegisterPage() {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Minimum 8 characters"
+            placeholder="Minimum 6 characters"
           />
         </div>
         <div className="space-y-1">

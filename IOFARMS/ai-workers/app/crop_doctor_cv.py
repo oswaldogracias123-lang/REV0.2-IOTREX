@@ -1,13 +1,12 @@
-"""Autonomous Plant & Crop Disease AI + Bounding-Box Detector for IO Crop Doctor.
+"""Autonomous Multi-Model Plant, Pest & Endangered Flora AI for IO Crop Doctor.
 
-Automatically identifies the crop/plant species AND health/disease condition from
-an uploaded photo with ZERO manual inputs:
-  1. If custom YOLO weights exist at `weights/plant.pt`, runs YOLO11 detection directly.
-  2. Otherwise runs the pretrained 38-class Plant Disease Vision AI model
-     (`linkanjarad/mobilenet_v2_1.0_224-plant-disease-identification`) on Apple Silicon
-     MPS / CUDA / CPU to auto-identify the plant species and condition (top-3 predictions).
-  3. Combines with OpenCV foliage + lesion/chlorosis segmentation to output crisp
-     normalized bounding boxes around the detected plant and stressed leaf regions.
+Combines FOUR complementary vision engines with zero manual inputs:
+  1. `weights/plant.pt` — YOLO11 PlantDoc 29-class disease & leaf detector.
+  2. `weights/endangered.pt` — YOLO11 18-class Endangered Indian Flora detector.
+  3. `weights/best.pt` — YOLO11 102-class Agricultural Pest detector.
+  4. `linkanjarad/mobilenet_v2_1.0_224-plant-disease-identification` — 38-class
+     deep-learning plant species & disease classifier (Apple Silicon MPS / CUDA / CPU).
+  5. OpenCV foliage + lesion/chlorosis segmentation for spatial stress localization.
 """
 
 from __future__ import annotations
@@ -28,6 +27,7 @@ HF_PLANT_MODEL_ID = "linkanjarad/mobilenet_v2_1.0_224-plant-disease-identificati
 _PLANT_PROCESSOR: Any = None
 _PLANT_MODEL: Any = None
 _PLANT_DEVICE: str = "cpu"
+_YOLO_MODELS: dict[str, Any] = {}
 
 
 def _select_device() -> str:
@@ -36,6 +36,77 @@ def _select_device() -> str:
     if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():
         return "mps"
     return "cpu"
+
+
+def _get_yolo_model(stem: str) -> Any | None:
+    """Lazy-load a YOLO11 .pt model from weights/<stem>.pt if present."""
+    if stem in _YOLO_MODELS:
+        return _YOLO_MODELS[stem]
+    weight_path = WEIGHTS_DIR / f"{stem}.pt"
+    if not weight_path.exists():
+        _YOLO_MODELS[stem] = None
+        return None
+    try:
+        from ultralytics import YOLO
+
+        _YOLO_MODELS[stem] = YOLO(str(weight_path), task="detect")
+    except Exception:
+        _YOLO_MODELS[stem] = None
+    return _YOLO_MODELS[stem]
+
+
+def _run_yolo_detector(
+    stem: str,
+    pil_img: Image.Image,
+    conf_thresh: float,
+    category: str,
+    color: str,
+    max_boxes: int = 5,
+) -> list[dict[str, Any]]:
+    """Run YOLO11 detection and return normalized [x1, y1, x2, y2] boxes."""
+    yolo = _get_yolo_model(stem)
+    if yolo is None:
+        return []
+    device = _select_device()
+    results = yolo.predict(pil_img, conf=conf_thresh, imgsz=640, device=device, verbose=False)
+    if not results:
+        return []
+    r = results[0]
+    if r.boxes is None or len(r.boxes) == 0:
+        return []
+
+    orig_w, orig_h = pil_img.size
+    out: list[dict[str, Any]] = []
+    # Sort by confidence descending
+    boxes_data = sorted(
+        zip(
+            r.boxes.xyxy.cpu().tolist(),
+            r.boxes.conf.cpu().tolist(),
+            r.boxes.cls.cpu().tolist(),
+        ),
+        key=lambda item: item[1],
+        reverse=True,
+    )
+    for xyxy, conf, cls_idx in boxes_data[:max_boxes]:
+        raw_name = str(yolo.names.get(int(cls_idx), f"class_{int(cls_idx)}")).replace("_", " ").strip()
+        x1, y1, x2, y2 = xyxy
+        out.append(
+            {
+                "id": f"yolo-{stem}-{len(out) + 1}",
+                "label": raw_name,
+                "category": category,
+                "color": color,
+                "confidence": round(float(conf), 3),
+                "source_model": f"{stem}.pt",
+                "box": [
+                    round(max(0.0, x1 / max(1, orig_w)), 4),
+                    round(max(0.0, y1 / max(1, orig_h)), 4),
+                    round(min(1.0, x2 / max(1, orig_w)), 4),
+                    round(min(1.0, y2 / max(1, orig_h)), 4),
+                ],
+            }
+        )
+    return out
 
 
 def _get_plant_classifier() -> tuple[Any, Any, str]:
@@ -138,11 +209,29 @@ def analyze_plant_image(
     pil_img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
     orig_w, orig_h = pil_img.size
 
-    # 1. Run Autonomous Deep-Learning Plant & Disease AI Classifier
+    # 1. Run Autonomous Deep-Learning Plant & Disease AI Classifier (MobileNetV2-38)
     ai_cls = _classify_plant_ai(pil_img)
     detected_plant = ai_cls["detected_plant"]
     detected_condition = ai_cls["detected_condition"]
     is_healthy = ai_cls["is_healthy"]
+    ensemble_confidence = ai_cls["confidence"]
+
+    # 2. Run YOLO11 .pt Ensemble (plant.pt + endangered.pt + best.pt)
+    yolo_plant_boxes = _run_yolo_detector("plant", pil_img, conf_thresh=0.20, category="plant_disease", color="#f97316", max_boxes=4)
+    yolo_endangered_boxes = _run_yolo_detector("endangered", pil_img, conf_thresh=0.45, category="endangered_species", color="#9333ea", max_boxes=3)
+    yolo_pest_boxes = _run_yolo_detector("best", pil_img, conf_thresh=0.25, category="pest", color="#dc2626", max_boxes=4)
+
+    # Fuse high-confidence YOLO plant.pt detection with MobileNetV2 if stronger/more specific
+    if yolo_plant_boxes:
+        top_yp = yolo_plant_boxes[0]
+        if top_yp["confidence"] >= 0.45 and top_yp["confidence"] > ensemble_confidence:
+            ensemble_confidence = top_yp["confidence"]
+            lbl = top_yp["label"]
+            if "leaf" in lbl.lower() and not any(k in lbl.lower() for k in ("spot", "blight", "rust", "scab", "mold", "virus", "mildew")):
+                pass
+            else:
+                detected_condition = lbl
+                is_healthy = False
 
     # 2. Resize for fast OpenCV bounding-box localization
     max_dim = 800
@@ -176,6 +265,10 @@ def analyze_plant_image(
     spot_mask = cv2.morphologyEx(spot_mask, cv2.MORPH_OPEN, k_small)
 
     detections: list[dict[str, Any]] = []
+    # Add YOLO11 .pt detections first (highest spatial precision)
+    detections.extend(yolo_endangered_boxes)
+    detections.extend(yolo_pest_boxes)
+    detections.extend(yolo_plant_boxes)
     min_box_area = max(140, int(w * h * 0.0025))
 
     # Main plant/leaf outer bounding box labelled with AI-identified plant + condition
@@ -245,6 +338,32 @@ def analyze_plant_image(
     stressed_pct = round(min(100.0, ((yellow_px + spot_px) / foliage_area) * 100.0), 1)
 
     possibilities: list[dict[str, Any]] = []
+    if yolo_endangered_boxes:
+        top_end = yolo_endangered_boxes[0]
+        possibilities.append(
+            {
+                "title": f"Protected / Endangered Flora Alert: {top_end['label']}",
+                "likelihood": f"{round(top_end['confidence'] * 100)}% YOLO11 match (endangered.pt)",
+                "explanation": f"The endangered-flora model (`endangered.pt`) detected {top_end['label']}. Avoid clearing or spraying harsh chemicals near this specimen.",
+                "next_steps": [
+                    "Mark this zone for conservation / non-destructive management.",
+                    "Verify species locally with forest or biodiversity officials if applicable.",
+                ],
+            }
+        )
+    if yolo_pest_boxes:
+        top_pest = yolo_pest_boxes[0]
+        possibilities.append(
+            {
+                "title": f"Pest Detected: {top_pest['label']}",
+                "likelihood": f"{round(top_pest['confidence'] * 100)}% YOLO11 match (best.pt)",
+                "explanation": f"The 102-class pest detector (`best.pt`) localized {top_pest['label']} on the crop.",
+                "next_steps": [
+                    "Inspect neighboring plants and undersides of leaves for larvae or egg clusters.",
+                    "Use targeted pheromone traps or bio-pesticides (e.g., Neem oil) before broad spraying.",
+                ],
+            }
+        )
     if is_healthy:
         possibilities.append(
             {
@@ -284,6 +403,11 @@ def analyze_plant_image(
                 }
             )
 
+    active_models = ["PlantDisease-MobileNetV2-38"]
+    for stem in ("plant", "endangered", "best"):
+        if _get_yolo_model(stem) is not None:
+            active_models.append(f"YOLO11-{stem}.pt")
+
     return {
         "width": orig_w,
         "height": orig_h,
@@ -293,11 +417,14 @@ def analyze_plant_image(
         "stressed_area_pct": stressed_pct,
         "detection_count": len(detections),
         "detections": detections,
+        "endangered_detected": len(yolo_endangered_boxes) > 0,
+        "endangered_species": [b["label"] for b in yolo_endangered_boxes],
+        "pests_detected": [b["label"] for b in yolo_pest_boxes],
         "crop_name": detected_plant,
         "detected_condition": detected_condition,
         "is_healthy": is_healthy,
-        "ai_confidence": ai_cls["confidence"],
-        "ai_model": ai_cls["model_name"],
+        "ai_confidence": ensemble_confidence,
+        "ai_model": " + ".join(active_models),
         "top_predictions": ai_cls["top_predictions"],
         "possibilities": possibilities,
         "disclaimer": "AI visual screening guidance only. Confirm physically in the field and consult an agronomist before spraying.",

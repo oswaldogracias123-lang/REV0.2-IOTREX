@@ -224,7 +224,7 @@ const DashboardLanding = () => {
                       { icon: Radio, text: L('Live ESP32 Streams', 'लाइव ESP32 डेटा', 'थेट ESP32 डेटा') },
                       { icon: Droplets, text: L('Water & Pump Control', 'पानी व पंप नियंत्रण', 'पाणी व पंप नियंत्रण') },
                       { icon: Cpu, text: L('Edge Camera AI', 'एज कैमरा AI', 'एज कॅमेरा AI') },
-                      { icon: Sparkles, text: L('Kisan Simple Mode', 'किसान सरल मोड', 'किसान सोपा मोड') },
+                      { icon: Sparkles, text: L('Kisan Smart Hub', 'किसान स्मार्ट हब', 'किसान स्मार्ट केंद्र') },
                     ].map((feat) => {
                       const Icon = feat.icon;
                       return (

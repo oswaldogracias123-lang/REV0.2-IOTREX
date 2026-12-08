@@ -231,7 +231,18 @@ export const AuthProvider = ({ children }) => {
     };
 
     return (
-        <AuthContext.Provider value={{ user, loading, login, register, logout, updateProfile, supabaseConfigured }}>
+        <AuthContext.Provider
+            value={{
+                user,
+                isAuthenticated: Boolean(user),
+                loading,
+                login,
+                register,
+                logout,
+                updateProfile,
+                supabaseConfigured,
+            }}
+        >
             {children}
         </AuthContext.Provider>
     );
